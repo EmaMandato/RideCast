@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="localhost.RideCast"
+  DTS:DTSID="{5C35F7FB-5350-4609-A60F-00F3CE492B39}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=localhost;Initial Catalog=RideCast;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Trust Server Certificate=True;Application Name=SSIS-RideCast-{5C35F7FB-5350-4609-A60F-00F3CE492B39}localhost.RideCast;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

@@ -1,0 +1,2263 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/25/2026 10:04:02 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MANDI"
+  DTS:CreatorName="MANDI\manum"
+  DTS:DTSID="{EB5CE74F-6198-426C-BF47-F1559297C106}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1040"
+  DTS:ObjectName="J4_LoadDWH"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="17"
+  DTS:VersionGUID="{0360E734-D3B9-4A6E-B4F2-2CAE8D86B1E3}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT Load FactTrip"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Attività Flusso di dati"
+      DTS:DTSID="{8D7F6E12-DBF4-4579-98D8-B937F25B9800}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT Load FactTrip"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT Load FactTrip\Destinazione OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destinazione OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;4"
+              description="Destinazione OLE DB"
+              name="Destinazione OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Numero di secondi prima del timeout di un comando. Il valore 0 indica nessun timeout."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowset">[dwh].[FactTrip]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica la variabile contenente il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL da eseguire."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la tabella codici della colonna da utilizzare quando l'origine dati non rende disponibili informazioni sulla tabella codici."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forza l'utilizzo del valore della proprietà DefaultCodePage per la descrizione di dati di tipo carattere."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la modalità utilizzata per accedere al database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se i valori specificati per le colonne Identity verranno copiati nella destinazione. Se false, i valori delle colonne Identity verranno generati automaticamente nella destinazione. Applicabile solo se è abilitato il caricamento rapido."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se per le colonne con valori Null, tali valori verranno inseriti nella destinazione. Se false, per le colonne con valori Null verranno inseriti i valori predefiniti corrispondenti nella destinazione. Applicabile solo se è attivato il caricamento rapido."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica le opzioni da utilizzare con il caricamento rapido. Applicabile solo se è attivato il caricamento rapido."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica se vengono eseguiti commit durante l'inserimento dei dati. Il valore 0 indica che verrà eseguito un solo commit al termine dell'inserimento dei dati. Applicabile solo se è attivato il caricamento rapido."
+                  name="FastLoadMaxInsertCommitSize">1048576</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load FactTrip\Destinazione OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{5C35F7FB-5350-4609-A60F-00F3CE492B39}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.RideCast]"
+                  description="Connessione di run-time OLE DB utilizzata per accedere al database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB]"
+                  errorOrTruncationOperation="Inserimento"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Input destinazione OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[ride_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="40"
+                      cachedName="ride_id"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[ride_id]"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[ride_id]" />
+                    <inputColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[started_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="started_at"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[started_at]"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[started_at]" />
+                    <inputColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[date_key]"
+                      cachedDataType="i4"
+                      cachedName="date_key"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[date_key]"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[date_key]" />
+                    <inputColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[hour_key]"
+                      cachedDataType="ui1"
+                      cachedName="hour_key"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[hour_key]"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[hour_key]" />
+                    <inputColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[duration_min]"
+                      cachedDataType="numeric"
+                      cachedName="duration_min"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[duration_min]"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[duration_min]" />
+                    <inputColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[distance_km]"
+                      cachedDataType="numeric"
+                      cachedName="distance_km"
+                      cachedPrecision="8"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[distance_km]"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[distance_km]" />
+                    <inputColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[is_round_trip]"
+                      cachedDataType="bool"
+                      cachedName="is_round_trip"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[is_round_trip]"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[is_round_trip]" />
+                    <inputColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[start_station_key]"
+                      cachedDataType="i4"
+                      cachedName="start_station_key"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[start_station_key]"
+                      lineageId="Package\DFT Load FactTrip\LKP Start station.Outputs[Output corrispondenza ricerca].Columns[start_station_key]" />
+                    <inputColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[end_station_key]"
+                      cachedDataType="i4"
+                      cachedName="end_station_key"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[end_station_key]"
+                      lineageId="Package\DFT Load FactTrip\LKP End station.Outputs[Output corrispondenza ricerca].Columns[end_station_key]" />
+                    <inputColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[weather_key]"
+                      cachedDataType="i4"
+                      cachedName="weather_key"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[weather_key]"
+                      lineageId="Package\DFT Load FactTrip\LKP Weather.Outputs[Output corrispondenza ricerca].Columns[weather_key]" />
+                    <inputColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[user_type_key]"
+                      cachedDataType="i4"
+                      cachedName="user_type_key"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[user_type_key]"
+                      lineageId="Package\DFT Load FactTrip\LKP User type.Outputs[Output corrispondenza ricerca].Columns[user_type_key]" />
+                    <inputColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[bike_type_key]"
+                      cachedDataType="i4"
+                      cachedName="bike_type_key"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[bike_type_key]"
+                      lineageId="Package\DFT Load FactTrip\LKP Bike type.Outputs[Output corrispondenza ricerca].Columns[bike_type_key]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[ride_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      name="ride_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[date_key]"
+                      dataType="i4"
+                      name="date_key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[hour_key]"
+                      dataType="ui1"
+                      name="hour_key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[start_station_key]"
+                      dataType="i4"
+                      name="start_station_key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[end_station_key]"
+                      dataType="i4"
+                      name="end_station_key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[weather_key]"
+                      dataType="i4"
+                      name="weather_key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[user_type_key]"
+                      dataType="i4"
+                      name="user_type_key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[bike_type_key]"
+                      dataType="i4"
+                      name="bike_type_key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[started_at]"
+                      dataType="dbTimeStamp2"
+                      name="started_at"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[duration_min]"
+                      dataType="numeric"
+                      name="duration_min"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[distance_km]"
+                      dataType="numeric"
+                      name="distance_km"
+                      precision="8"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[is_round_trip]"
+                      dataType="bool"
+                      name="is_round_trip" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load FactTrip\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Output errori destinazione OLE DB"
+                  synchronousInputId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load FactTrip\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load FactTrip\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load FactTrip\LKP Bike type"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Ricerca;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;6"
+              description="Crea un join delle colonne aggiuntive al flusso di dati cercando valori in una tabella. Ad esempio, creare un join della colonna 'employee id' alla tabella dei dipendenti per ottenere data di assunzione e nome del dipendente. Questa trasformazione è consigliata quando la memoria disponibile è sufficiente per la tabella di ricerca."
+              name="LKP Bike type"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifica l'istruzione SQL che genera la tabella di ricerca."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT bike_type_key, bike_type FROM dwh.DimBikeType</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica un'istruzione SQL che utilizza parametri per generare la tabella di ricerca."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT bike_type_key, bike_type FROM dwh.DimBikeType) [refTable]
+where [refTable].[bike_type] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il tipo di connessione utilizzata per accedere al set di dati di riferimento."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il tipo di cache della tabella di ricerca."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il modo in cui la trasformazione Ricerca gestisce le righe senza voci corrispondenti nel set di dati di riferimento."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la percentuale della cache allocata per le righe senza voci corrispondenti nel set di dati di riferimento."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilizzo massimo della memoria per la cache dei riferimenti in una piattaforma a 32 bit."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilizzo massimo della memoria per la cache dei riferimenti in una piattaforma a 64 bit."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indica se fare riferimento ai metadati in un formato XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="bike_type_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="bike_type" dataType="DT_STR" length="20" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifica l'elenco di identificatori di derivazione corrispondenti ai parametri utilizzati dall'istruzione SQL nella proprietà SQLCommand. Le voci nell'elenco sono separate da punti e virgola."
+                  name="ParameterMap">#{Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[rideable_type]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la tabella codici della colonna da utilizzare quando l'origine dati non rende disponibili informazioni sulla tabella codici."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determina se le chiavi duplicate nei dati di riferimento devono essere considerate come errori in caso di utilizzo della modalità di Full cache."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load FactTrip\LKP Bike type.Connections[OleDbConnection]"
+                  connectionManagerID="{5C35F7FB-5350-4609-A60F-00F3CE492B39}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.RideCast]"
+                  description="Gestione connessione utilizzata per accedere ai dati di ricerca."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load FactTrip\LKP Bike type.Inputs[Input ricerca]"
+                  name="Input ricerca">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load FactTrip\LKP Bike type.Inputs[Input ricerca].Columns[rideable_type]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="rideable_type"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[rideable_type]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifica la colonna nella tabella di riferimento a cui viene unita in join una colonna."
+                          name="JoinToReferenceColumn">bike_type</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifica la colonna nella tabella di riferimento da cui viene copiata una colonna."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load FactTrip\LKP Bike type.Outputs[Output corrispondenza ricerca]"
+                  errorOrTruncationOperation="Ricerca"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Output corrispondenza ricerca"
+                  synchronousInputId="Package\DFT Load FactTrip\LKP Bike type.Inputs[Input ricerca]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\LKP Bike type.Outputs[Output corrispondenza ricerca].Columns[bike_type_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copia colonna"
+                      lineageId="Package\DFT Load FactTrip\LKP Bike type.Outputs[Output corrispondenza ricerca].Columns[bike_type_key]"
+                      name="bike_type_key"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifica la colonna nella tabella di riferimento da cui viene copiata una colonna."
+                          name="CopyFromReferenceColumn">bike_type_key</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load FactTrip\LKP Bike type.Outputs[Output nessuna corrispondenza ricerca]"
+                  description="Output ricerca che gestisce le righe senza voci corrispondenti nel set di dati di riferimento. Usare questo output quando la proprietà NoMatchBehavior è impostata su &quot;Invia le righe senza voci corrispondenti all'output nessuna corrispondenza&quot;."
+                  exclusionGroup="1"
+                  name="Output nessuna corrispondenza ricerca"
+                  synchronousInputId="Package\DFT Load FactTrip\LKP Bike type.Inputs[Input ricerca]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load FactTrip\LKP Bike type.Outputs[Output errori ricerca]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Output errori ricerca"
+                  synchronousInputId="Package\DFT Load FactTrip\LKP Bike type.Inputs[Input ricerca]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\LKP Bike type.Outputs[Output errori ricerca].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load FactTrip\LKP Bike type.Outputs[Output errori ricerca].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\LKP Bike type.Outputs[Output errori ricerca].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load FactTrip\LKP Bike type.Outputs[Output errori ricerca].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load FactTrip\LKP End station"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Ricerca;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;6"
+              description="Crea un join delle colonne aggiuntive al flusso di dati cercando valori in una tabella. Ad esempio, creare un join della colonna 'employee id' alla tabella dei dipendenti per ottenere data di assunzione e nome del dipendente. Questa trasformazione è consigliata quando la memoria disponibile è sufficiente per la tabella di ricerca."
+              name="LKP End station"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifica l'istruzione SQL che genera la tabella di ricerca."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT station_key, short_name FROM dwh.DimStation</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica un'istruzione SQL che utilizza parametri per generare la tabella di ricerca."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT station_key, short_name FROM dwh.DimStation) [refTable]
+where [refTable].[short_name] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il tipo di connessione utilizzata per accedere al set di dati di riferimento."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il tipo di cache della tabella di ricerca."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il modo in cui la trasformazione Ricerca gestisce le righe senza voci corrispondenti nel set di dati di riferimento."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la percentuale della cache allocata per le righe senza voci corrispondenti nel set di dati di riferimento."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilizzo massimo della memoria per la cache dei riferimenti in una piattaforma a 32 bit."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilizzo massimo della memoria per la cache dei riferimenti in una piattaforma a 64 bit."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indica se fare riferimento ai metadati in un formato XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="station_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="short_name" dataType="DT_STR" length="20" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifica l'elenco di identificatori di derivazione corrispondenti ai parametri utilizzati dall'istruzione SQL nella proprietà SQLCommand. Le voci nell'elenco sono separate da punti e virgola."
+                  name="ParameterMap">#{Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[end_station_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la tabella codici della colonna da utilizzare quando l'origine dati non rende disponibili informazioni sulla tabella codici."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determina se le chiavi duplicate nei dati di riferimento devono essere considerate come errori in caso di utilizzo della modalità di Full cache."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load FactTrip\LKP End station.Connections[OleDbConnection]"
+                  connectionManagerID="{5C35F7FB-5350-4609-A60F-00F3CE492B39}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.RideCast]"
+                  description="Gestione connessione utilizzata per accedere ai dati di ricerca."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load FactTrip\LKP End station.Inputs[Input ricerca]"
+                  name="Input ricerca">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load FactTrip\LKP End station.Inputs[Input ricerca].Columns[end_station_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="end_station_id"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[end_station_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifica la colonna nella tabella di riferimento a cui viene unita in join una colonna."
+                          name="JoinToReferenceColumn">short_name</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifica la colonna nella tabella di riferimento da cui viene copiata una colonna."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load FactTrip\LKP End station.Outputs[Output corrispondenza ricerca]"
+                  errorOrTruncationOperation="Ricerca"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Output corrispondenza ricerca"
+                  synchronousInputId="Package\DFT Load FactTrip\LKP End station.Inputs[Input ricerca]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\LKP End station.Outputs[Output corrispondenza ricerca].Columns[end_station_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copia colonna"
+                      lineageId="Package\DFT Load FactTrip\LKP End station.Outputs[Output corrispondenza ricerca].Columns[end_station_key]"
+                      name="end_station_key"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifica la colonna nella tabella di riferimento da cui viene copiata una colonna."
+                          name="CopyFromReferenceColumn">station_key</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load FactTrip\LKP End station.Outputs[Output nessuna corrispondenza ricerca]"
+                  description="Output ricerca che gestisce le righe senza voci corrispondenti nel set di dati di riferimento. Usare questo output quando la proprietà NoMatchBehavior è impostata su &quot;Invia le righe senza voci corrispondenti all'output nessuna corrispondenza&quot;."
+                  exclusionGroup="1"
+                  name="Output nessuna corrispondenza ricerca"
+                  synchronousInputId="Package\DFT Load FactTrip\LKP End station.Inputs[Input ricerca]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load FactTrip\LKP End station.Outputs[Output errori ricerca]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Output errori ricerca"
+                  synchronousInputId="Package\DFT Load FactTrip\LKP End station.Inputs[Input ricerca]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\LKP End station.Outputs[Output errori ricerca].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load FactTrip\LKP End station.Outputs[Output errori ricerca].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\LKP End station.Outputs[Output errori ricerca].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load FactTrip\LKP End station.Outputs[Output errori ricerca].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load FactTrip\LKP Start station"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Ricerca;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;6"
+              description="Crea un join delle colonne aggiuntive al flusso di dati cercando valori in una tabella. Ad esempio, creare un join della colonna 'employee id' alla tabella dei dipendenti per ottenere data di assunzione e nome del dipendente. Questa trasformazione è consigliata quando la memoria disponibile è sufficiente per la tabella di ricerca."
+              name="LKP Start station"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifica l'istruzione SQL che genera la tabella di ricerca."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT station_key, short_name FROM dwh.DimStation</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica un'istruzione SQL che utilizza parametri per generare la tabella di ricerca."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT station_key, short_name FROM dwh.DimStation) [refTable]
+where [refTable].[short_name] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il tipo di connessione utilizzata per accedere al set di dati di riferimento."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il tipo di cache della tabella di ricerca."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il modo in cui la trasformazione Ricerca gestisce le righe senza voci corrispondenti nel set di dati di riferimento."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la percentuale della cache allocata per le righe senza voci corrispondenti nel set di dati di riferimento."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilizzo massimo della memoria per la cache dei riferimenti in una piattaforma a 32 bit."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilizzo massimo della memoria per la cache dei riferimenti in una piattaforma a 64 bit."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indica se fare riferimento ai metadati in un formato XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="station_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="short_name" dataType="DT_STR" length="20" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifica l'elenco di identificatori di derivazione corrispondenti ai parametri utilizzati dall'istruzione SQL nella proprietà SQLCommand. Le voci nell'elenco sono separate da punti e virgola."
+                  name="ParameterMap">#{Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[start_station_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la tabella codici della colonna da utilizzare quando l'origine dati non rende disponibili informazioni sulla tabella codici."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determina se le chiavi duplicate nei dati di riferimento devono essere considerate come errori in caso di utilizzo della modalità di Full cache."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load FactTrip\LKP Start station.Connections[OleDbConnection]"
+                  connectionManagerID="{5C35F7FB-5350-4609-A60F-00F3CE492B39}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.RideCast]"
+                  description="Gestione connessione utilizzata per accedere ai dati di ricerca."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load FactTrip\LKP Start station.Inputs[Input ricerca]"
+                  name="Input ricerca">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load FactTrip\LKP Start station.Inputs[Input ricerca].Columns[start_station_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="start_station_id"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[start_station_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifica la colonna nella tabella di riferimento a cui viene unita in join una colonna."
+                          name="JoinToReferenceColumn">short_name</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifica la colonna nella tabella di riferimento da cui viene copiata una colonna."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load FactTrip\LKP Start station.Outputs[Output corrispondenza ricerca]"
+                  errorOrTruncationOperation="Ricerca"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Output corrispondenza ricerca"
+                  synchronousInputId="Package\DFT Load FactTrip\LKP Start station.Inputs[Input ricerca]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\LKP Start station.Outputs[Output corrispondenza ricerca].Columns[start_station_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copia colonna"
+                      lineageId="Package\DFT Load FactTrip\LKP Start station.Outputs[Output corrispondenza ricerca].Columns[start_station_key]"
+                      name="start_station_key"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifica la colonna nella tabella di riferimento da cui viene copiata una colonna."
+                          name="CopyFromReferenceColumn">station_key</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load FactTrip\LKP Start station.Outputs[Output nessuna corrispondenza ricerca]"
+                  description="Output ricerca che gestisce le righe senza voci corrispondenti nel set di dati di riferimento. Usare questo output quando la proprietà NoMatchBehavior è impostata su &quot;Invia le righe senza voci corrispondenti all'output nessuna corrispondenza&quot;."
+                  exclusionGroup="1"
+                  name="Output nessuna corrispondenza ricerca"
+                  synchronousInputId="Package\DFT Load FactTrip\LKP Start station.Inputs[Input ricerca]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load FactTrip\LKP Start station.Outputs[Output errori ricerca]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Output errori ricerca"
+                  synchronousInputId="Package\DFT Load FactTrip\LKP Start station.Inputs[Input ricerca]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\LKP Start station.Outputs[Output errori ricerca].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load FactTrip\LKP Start station.Outputs[Output errori ricerca].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\LKP Start station.Outputs[Output errori ricerca].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load FactTrip\LKP Start station.Outputs[Output errori ricerca].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load FactTrip\LKP User type"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Ricerca;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;6"
+              description="Crea un join delle colonne aggiuntive al flusso di dati cercando valori in una tabella. Ad esempio, creare un join della colonna 'employee id' alla tabella dei dipendenti per ottenere data di assunzione e nome del dipendente. Questa trasformazione è consigliata quando la memoria disponibile è sufficiente per la tabella di ricerca."
+              name="LKP User type"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifica l'istruzione SQL che genera la tabella di ricerca."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT user_type_key, user_type FROM dwh.DimUserType</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica un'istruzione SQL che utilizza parametri per generare la tabella di ricerca."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT user_type_key, user_type FROM dwh.DimUserType) [refTable]
+where [refTable].[user_type] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il tipo di connessione utilizzata per accedere al set di dati di riferimento."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il tipo di cache della tabella di ricerca."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il modo in cui la trasformazione Ricerca gestisce le righe senza voci corrispondenti nel set di dati di riferimento."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la percentuale della cache allocata per le righe senza voci corrispondenti nel set di dati di riferimento."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilizzo massimo della memoria per la cache dei riferimenti in una piattaforma a 32 bit."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilizzo massimo della memoria per la cache dei riferimenti in una piattaforma a 64 bit."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indica se fare riferimento ai metadati in un formato XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="user_type_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="user_type" dataType="DT_STR" length="10" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifica l'elenco di identificatori di derivazione corrispondenti ai parametri utilizzati dall'istruzione SQL nella proprietà SQLCommand. Le voci nell'elenco sono separate da punti e virgola."
+                  name="ParameterMap">#{Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[member_casual]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la tabella codici della colonna da utilizzare quando l'origine dati non rende disponibili informazioni sulla tabella codici."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determina se le chiavi duplicate nei dati di riferimento devono essere considerate come errori in caso di utilizzo della modalità di Full cache."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load FactTrip\LKP User type.Connections[OleDbConnection]"
+                  connectionManagerID="{5C35F7FB-5350-4609-A60F-00F3CE492B39}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.RideCast]"
+                  description="Gestione connessione utilizzata per accedere ai dati di ricerca."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load FactTrip\LKP User type.Inputs[Input ricerca]"
+                  name="Input ricerca">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load FactTrip\LKP User type.Inputs[Input ricerca].Columns[member_casual]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="member_casual"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[member_casual]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifica la colonna nella tabella di riferimento a cui viene unita in join una colonna."
+                          name="JoinToReferenceColumn">user_type</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifica la colonna nella tabella di riferimento da cui viene copiata una colonna."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load FactTrip\LKP User type.Outputs[Output corrispondenza ricerca]"
+                  errorOrTruncationOperation="Ricerca"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Output corrispondenza ricerca"
+                  synchronousInputId="Package\DFT Load FactTrip\LKP User type.Inputs[Input ricerca]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\LKP User type.Outputs[Output corrispondenza ricerca].Columns[user_type_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copia colonna"
+                      lineageId="Package\DFT Load FactTrip\LKP User type.Outputs[Output corrispondenza ricerca].Columns[user_type_key]"
+                      name="user_type_key"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifica la colonna nella tabella di riferimento da cui viene copiata una colonna."
+                          name="CopyFromReferenceColumn">user_type_key</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load FactTrip\LKP User type.Outputs[Output nessuna corrispondenza ricerca]"
+                  description="Output ricerca che gestisce le righe senza voci corrispondenti nel set di dati di riferimento. Usare questo output quando la proprietà NoMatchBehavior è impostata su &quot;Invia le righe senza voci corrispondenti all'output nessuna corrispondenza&quot;."
+                  exclusionGroup="1"
+                  name="Output nessuna corrispondenza ricerca"
+                  synchronousInputId="Package\DFT Load FactTrip\LKP User type.Inputs[Input ricerca]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load FactTrip\LKP User type.Outputs[Output errori ricerca]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Output errori ricerca"
+                  synchronousInputId="Package\DFT Load FactTrip\LKP User type.Inputs[Input ricerca]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\LKP User type.Outputs[Output errori ricerca].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load FactTrip\LKP User type.Outputs[Output errori ricerca].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\LKP User type.Outputs[Output errori ricerca].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load FactTrip\LKP User type.Outputs[Output errori ricerca].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load FactTrip\LKP Weather"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Ricerca;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;6"
+              description="Crea un join delle colonne aggiuntive al flusso di dati cercando valori in una tabella. Ad esempio, creare un join della colonna 'employee id' alla tabella dei dipendenti per ottenere data di assunzione e nome del dipendente. Questa trasformazione è consigliata quando la memoria disponibile è sufficiente per la tabella di ricerca."
+              name="LKP Weather"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifica l'istruzione SQL che genera la tabella di ricerca."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT weather_key, obs_time FROM dwh.DimWeather</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica un'istruzione SQL che utilizza parametri per generare la tabella di ricerca."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT weather_key, obs_time FROM dwh.DimWeather) [refTable]
+where [refTable].[obs_time] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il tipo di connessione utilizzata per accedere al set di dati di riferimento."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il tipo di cache della tabella di ricerca."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il modo in cui la trasformazione Ricerca gestisce le righe senza voci corrispondenti nel set di dati di riferimento."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la percentuale della cache allocata per le righe senza voci corrispondenti nel set di dati di riferimento."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilizzo massimo della memoria per la cache dei riferimenti in una piattaforma a 32 bit."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilizzo massimo della memoria per la cache dei riferimenti in una piattaforma a 64 bit."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indica se fare riferimento ai metadati in un formato XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="weather_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="obs_time" dataType="DT_DBTIMESTAMP2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifica l'elenco di identificatori di derivazione corrispondenti ai parametri utilizzati dall'istruzione SQL nella proprietà SQLCommand. Le voci nell'elenco sono separate da punti e virgola."
+                  name="ParameterMap">#{Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[start_hour]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la tabella codici della colonna da utilizzare quando l'origine dati non rende disponibili informazioni sulla tabella codici."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determina se le chiavi duplicate nei dati di riferimento devono essere considerate come errori in caso di utilizzo della modalità di Full cache."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load FactTrip\LKP Weather.Connections[OleDbConnection]"
+                  connectionManagerID="{5C35F7FB-5350-4609-A60F-00F3CE492B39}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.RideCast]"
+                  description="Gestione connessione utilizzata per accedere ai dati di ricerca."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load FactTrip\LKP Weather.Inputs[Input ricerca]"
+                  name="Input ricerca">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load FactTrip\LKP Weather.Inputs[Input ricerca].Columns[start_hour]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="start_hour"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[start_hour]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifica la colonna nella tabella di riferimento a cui viene unita in join una colonna."
+                          name="JoinToReferenceColumn">obs_time</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifica la colonna nella tabella di riferimento da cui viene copiata una colonna."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load FactTrip\LKP Weather.Outputs[Output corrispondenza ricerca]"
+                  errorOrTruncationOperation="Ricerca"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Output corrispondenza ricerca"
+                  synchronousInputId="Package\DFT Load FactTrip\LKP Weather.Inputs[Input ricerca]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\LKP Weather.Outputs[Output corrispondenza ricerca].Columns[weather_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copia colonna"
+                      lineageId="Package\DFT Load FactTrip\LKP Weather.Outputs[Output corrispondenza ricerca].Columns[weather_key]"
+                      name="weather_key"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifica la colonna nella tabella di riferimento da cui viene copiata una colonna."
+                          name="CopyFromReferenceColumn">weather_key</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load FactTrip\LKP Weather.Outputs[Output nessuna corrispondenza ricerca]"
+                  description="Output ricerca che gestisce le righe senza voci corrispondenti nel set di dati di riferimento. Usare questo output quando la proprietà NoMatchBehavior è impostata su &quot;Invia le righe senza voci corrispondenti all'output nessuna corrispondenza&quot;."
+                  exclusionGroup="1"
+                  name="Output nessuna corrispondenza ricerca"
+                  synchronousInputId="Package\DFT Load FactTrip\LKP Weather.Inputs[Input ricerca]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load FactTrip\LKP Weather.Outputs[Output errori ricerca]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Output errori ricerca"
+                  synchronousInputId="Package\DFT Load FactTrip\LKP Weather.Inputs[Input ricerca]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\LKP Weather.Outputs[Output errori ricerca].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load FactTrip\LKP Weather.Outputs[Output errori ricerca].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\LKP Weather.Outputs[Output errori ricerca].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load FactTrip\LKP Weather.Outputs[Output errori ricerca].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load FactTrip\Origine OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origine OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;7"
+              description="Origine OLE DB"
+              name="Origine OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Numero di secondi prima del timeout di un comando. Il valore 0 indica nessun timeout."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifica la variabile contenente il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL da eseguire."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT ride_id,
+       started_at,
+       start_hour,
+       YEAR(started_at) * 10000 + MONTH(started_at) * 100 + DAY(started_at) AS date_key,
+       CAST(DATEPART(HOUR, started_at) AS TINYINT)                           AS hour_key,
+       start_station_id,
+       end_station_id,
+       member_casual,
+       rideable_type,
+       duration_min,
+       distance_km,
+       is_round_trip
+FROM stage.trips;</property>
+                <property
+                  dataType="System.String"
+                  description="Variabile che contiene il comando SQL da eseguire."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la tabella codici della colonna da utilizzare quando l'origine dati non rende disponibili informazioni sulla tabella codici."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forza l'utilizzo del valore della proprietà DefaultCodePage per la descrizione di dati di tipo carattere."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la modalità utilizzata per accedere al database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mapping tra i parametri nel comando SQL e le variabili."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load FactTrip\Origine OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{5C35F7FB-5350-4609-A60F-00F3CE492B39}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.RideCast]"
+                  description="Connessione di run-time OLE DB utilizzata per accedere al database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB]"
+                  name="Output origine OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[ride_id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[ride_id]"
+                      length="40"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[ride_id]"
+                      name="ride_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[started_at]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[started_at]"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[started_at]"
+                      name="started_at"
+                      scale="3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[start_hour]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[start_hour]"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[start_hour]"
+                      name="start_hour"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[date_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[date_key]"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[date_key]"
+                      name="date_key"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[hour_key]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[hour_key]"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[hour_key]"
+                      name="hour_key"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[start_station_id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[start_station_id]"
+                      length="20"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[start_station_id]"
+                      name="start_station_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[end_station_id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[end_station_id]"
+                      length="20"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[end_station_id]"
+                      name="end_station_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[member_casual]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[member_casual]"
+                      length="10"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[member_casual]"
+                      name="member_casual"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[rideable_type]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[rideable_type]"
+                      length="20"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[rideable_type]"
+                      name="rideable_type"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[duration_min]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[duration_min]"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[duration_min]"
+                      name="duration_min"
+                      precision="8"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[distance_km]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[distance_km]"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[distance_km]"
+                      name="distance_km"
+                      precision="8"
+                      scale="3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[is_round_trip]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[is_round_trip]"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].Columns[is_round_trip]"
+                      name="is_round_trip"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[ride_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      name="ride_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[started_at]"
+                      dataType="dbTimeStamp2"
+                      name="started_at"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[start_hour]"
+                      dataType="dbTimeStamp2"
+                      name="start_hour" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[date_key]"
+                      dataType="i4"
+                      name="date_key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[hour_key]"
+                      dataType="ui1"
+                      name="hour_key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[start_station_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="start_station_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[end_station_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="end_station_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[member_casual]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="member_casual" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[rideable_type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="rideable_type" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[duration_min]"
+                      dataType="numeric"
+                      name="duration_min"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[distance_km]"
+                      dataType="numeric"
+                      name="distance_km"
+                      precision="8"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[is_round_trip]"
+                      dataType="bool"
+                      name="is_round_trip" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB]"
+                  isErrorOut="true"
+                  name="Output errori origine OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[ride_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[ride_id]"
+                      name="ride_id" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[started_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[started_at]"
+                      name="started_at"
+                      scale="3" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[start_hour]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[start_hour]"
+                      name="start_hour" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[date_key]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[date_key]"
+                      name="date_key" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[hour_key]"
+                      dataType="ui1"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[hour_key]"
+                      name="hour_key" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[start_station_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[start_station_id]"
+                      name="start_station_id" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[end_station_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[end_station_id]"
+                      name="end_station_id" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[member_casual]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[member_casual]"
+                      name="member_casual" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[rideable_type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[rideable_type]"
+                      name="rideable_type" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[duration_min]"
+                      dataType="numeric"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[duration_min]"
+                      name="duration_min"
+                      precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[distance_km]"
+                      dataType="numeric"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[distance_km]"
+                      name="distance_km"
+                      precision="8"
+                      scale="3" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[is_round_trip]"
+                      dataType="bool"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[is_round_trip]"
+                      name="is_round_trip" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT Load FactTrip.Paths[Output corrispondenza ricerca]"
+              endId="Package\DFT Load FactTrip\LKP End station.Inputs[Input ricerca]"
+              name="Output corrispondenza ricerca"
+              startId="Package\DFT Load FactTrip\LKP Start station.Outputs[Output corrispondenza ricerca]" />
+            <path
+              refId="Package\DFT Load FactTrip.Paths[Output corrispondenza ricerca1]"
+              endId="Package\DFT Load FactTrip\LKP Weather.Inputs[Input ricerca]"
+              name="Output corrispondenza ricerca"
+              startId="Package\DFT Load FactTrip\LKP End station.Outputs[Output corrispondenza ricerca]" />
+            <path
+              refId="Package\DFT Load FactTrip.Paths[Output corrispondenza ricerca2]"
+              endId="Package\DFT Load FactTrip\LKP User type.Inputs[Input ricerca]"
+              name="Output corrispondenza ricerca"
+              startId="Package\DFT Load FactTrip\LKP Weather.Outputs[Output corrispondenza ricerca]" />
+            <path
+              refId="Package\DFT Load FactTrip.Paths[Output corrispondenza ricerca3]"
+              endId="Package\DFT Load FactTrip\LKP Bike type.Inputs[Input ricerca]"
+              name="Output corrispondenza ricerca"
+              startId="Package\DFT Load FactTrip\LKP User type.Outputs[Output corrispondenza ricerca]" />
+            <path
+              refId="Package\DFT Load FactTrip.Paths[Output corrispondenza ricerca4]"
+              endId="Package\DFT Load FactTrip\Destinazione OLE DB.Inputs[Input destinazione OLE DB]"
+              name="Output corrispondenza ricerca"
+              startId="Package\DFT Load FactTrip\LKP Bike type.Outputs[Output corrispondenza ricerca]" />
+            <path
+              refId="Package\DFT Load FactTrip.Paths[Output origine OLE DB]"
+              endId="Package\DFT Load FactTrip\LKP Start station.Inputs[Input ricerca]"
+              name="Output origine OLE DB"
+              startId="Package\DFT Load FactTrip\Origine OLE DB.Outputs[Output origine OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL DimDate DimHour"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{C4E53879-ABB0-423C-B7CB-E343ACF6BF44}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL DimDate DimHour"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{5C35F7FB-5350-4609-A60F-00F3CE492B39}"
+          SQLTask:SqlStatementSource="-- English day/month names regardless of the login language&#xA;SET LANGUAGE us_english;&#xA;SET DATEFIRST 1;   -- Monday = 1&#xA;&#xA;DECLARE @first DATE = (SELECT CAST(MIN(obs_time) AS DATE) FROM stage.weather_hourly);&#xA;DECLARE @last  DATE = (SELECT CAST(MAX(obs_time) AS DATE) FROM stage.weather_hourly);&#xA;&#xA;INSERT INTO dwh.DimDate (date_key, full_date, day_of_month, month_num, month_name,&#xA;                         year_num, day_of_week, day_name, is_weekend, is_holiday, holiday_name)&#xA;SELECT CONVERT(INT, FORMAT(d.full_date, 'yyyyMMdd')),&#xA;       d.full_date,&#xA;       DAY(d.full_date),&#xA;       MONTH(d.full_date),&#xA;       DATENAME(MONTH, d.full_date),&#xA;       YEAR(d.full_date),&#xA;       DATEPART(WEEKDAY, d.full_date),&#xA;       DATENAME(WEEKDAY, d.full_date),&#xA;       CASE WHEN DATEPART(WEEKDAY, d.full_date) IN (6, 7) THEN 1 ELSE 0 END,&#xA;       CASE WHEN h.holiday_name IS NOT NULL THEN 1 ELSE 0 END,&#xA;       h.holiday_name&#xA;FROM (SELECT DATEADD(DAY, s.value, @first) AS full_date&#xA;      FROM GENERATE_SERIES(0, DATEDIFF(DAY, @first, @last)) AS s) AS d&#xA;LEFT JOIN (VALUES (CAST('2026-07-03' AS DATE), N'Independence Day (observed)'),&#xA;                  (CAST('2026-07-04' AS DATE), N'Independence Day'))&#xA;          AS h(holiday_date, holiday_name)&#xA;       ON h.holiday_date = d.full_date;&#xA;&#xA;INSERT INTO dwh.DimHour (hour_key, hour_label, day_part)&#xA;SELECT s.value,&#xA;       RIGHT('0' + CAST(s.value AS VARCHAR(2)), 2) + ':00',&#xA;       CASE WHEN s.value BETWEEN 0  AND 5  THEN N'Night'&#xA;            WHEN s.value BETWEEN 6  AND 9  THEN N'Morning peak'&#xA;            WHEN s.value BETWEEN 10 AND 15 THEN N'Midday'&#xA;            WHEN s.value BETWEEN 16 AND 19 THEN N'Evening peak'&#xA;            ELSE N'Evening' END&#xA;FROM GENERATE_SERIES(0, 23) AS s;&#xA;-- US federal holidays in the loaded period&#xA;UPDATE d&#xA;SET is_holiday = 1, holiday_name = h.holiday_name&#xA;FROM dwh.DimDate d&#xA;JOIN (VALUES ('2026-07-03', 'Independence Day (observed)'),&#xA;             ('2026-07-04', 'Independence Day'),&#xA;             ('2026-09-07', 'Labor Day'),&#xA;             ('2026-10-12', 'Columbus Day')) AS h(dt, holiday_name)&#xA;  ON d.full_date = h.dt;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL DimStation"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{25C1738E-B425-46C6-9DC1-BCDA09764286}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL DimStation"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{5C35F7FB-5350-4609-A60F-00F3CE492B39}"
+          SQLTask:SqlStatementSource="MERGE dwh.DimStation AS t&#xA;USING (&#xA;    SELECT CAST(short_name AS VARCHAR(20)) AS short_name,&#xA;           station_uuid, station_name, lat, lng, capacity,&#xA;           nta_code, nta_name, borough, is_in_feed&#xA;    FROM stage.stations&#xA;    WHERE short_name IS NOT NULL&#xA;) AS s&#xA;ON t.short_name = s.short_name&#xA;WHEN MATCHED THEN UPDATE SET            -- existing station: overwrite attributes, keep the key&#xA;    station_uuid = s.station_uuid,&#xA;    station_name = s.station_name,&#xA;    lat          = s.lat,&#xA;    lng          = s.lng,&#xA;    capacity     = s.capacity,&#xA;    nta_code     = s.nta_code,&#xA;    nta_name     = s.nta_name,&#xA;    borough      = s.borough,&#xA;    is_in_feed   = s.is_in_feed&#xA;WHEN NOT MATCHED BY TARGET THEN         -- new station: new surrogate key&#xA;    INSERT (short_name, station_uuid, station_name, lat, lng, capacity,&#xA;            nta_code, nta_name, borough, is_in_feed)&#xA;    VALUES (s.short_name, s.station_uuid, s.station_name, s.lat, s.lng, s.capacity,&#xA;            s.nta_code, s.nta_name, s.borough, s.is_in_feed);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL DimUserType DimBikeType"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{85381461-3E44-4836-8B65-6AEB564B07F3}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL DimUserType DimBikeType"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{5C35F7FB-5350-4609-A60F-00F3CE492B39}"
+          SQLTask:SqlStatementSource="INSERT INTO dwh.DimUserType (user_type)&#xA;SELECT DISTINCT member_casual FROM stage.trips;&#xA;&#xA;INSERT INTO dwh.DimBikeType (bike_type)&#xA;SELECT DISTINCT rideable_type FROM stage.trips;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL DimWeather"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{783795B7-E225-4C80-9C4E-86055CEC5FB2}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL DimWeather"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{5C35F7FB-5350-4609-A60F-00F3CE492B39}"
+          SQLTask:SqlStatementSource="INSERT INTO dwh.DimWeather (obs_time, temperature_c, precipitation_mm, wind_speed_kmh,&#xA;                            cloud_cover_pct, weather_code, rain_class, temp_band, wind_band)&#xA;SELECT obs_time, temperature_c, precipitation_mm, wind_speed_kmh,&#xA;       cloud_cover_pct, weather_code, rain_class,&#xA;       CASE WHEN temperature_c IS NULL THEN N'unknown'&#xA;            WHEN temperature_c &lt; 20    THEN N'&lt; 20 °C'&#xA;            WHEN temperature_c &lt; 25    THEN N'20-25 °C'&#xA;            WHEN temperature_c &lt; 30    THEN N'25-30 °C'&#xA;            ELSE                            N'&gt;= 30 °C' END,&#xA;       CASE WHEN wind_speed_kmh IS NULL THEN N'unknown'&#xA;            WHEN wind_speed_kmh &lt; 10    THEN N'calm'&#xA;            WHEN wind_speed_kmh &lt; 20    THEN N'breezy'&#xA;            ELSE                             N'windy' END&#xA;FROM stage.weather_hourly;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL End"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{09144DA2-46CB-4704-921B-177F4A482908}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL End"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{5C35F7FB-5350-4609-A60F-00F3CE492B39}"
+          SQLTask:SqlStatementSource="UPDATE etl.load_log&#xA;SET finished_at   = SYSDATETIME(),&#xA;    rows_read     = (SELECT COUNT(*) FROM stage.trips),&#xA;    rows_loaded   = (SELECT COUNT(*) FROM dwh.FactTrip),&#xA;    rows_rejected = (SELECT COUNT(*) FROM stage.trips) - (SELECT COUNT(*) FROM dwh.FactTrip),&#xA;    status        = 'OK'&#xA;WHERE log_id = (SELECT MAX(log_id) FROM etl.load_log&#xA;                WHERE package_name = 'J4_LoadDWH');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL FactStationHour"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{BB783769-1DD8-4CEE-977E-55CBC6861330}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL FactStationHour"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{5C35F7FB-5350-4609-A60F-00F3CE492B39}"
+          SQLTask:SqlStatementSource="INSERT INTO dwh.FactStationHour&#xA;    (date_key, hour_key, station_key, weather_key,&#xA;     departures, arrivals, net_flow, sum_duration_min)&#xA;SELECT x.date_key,&#xA;       x.hour_key,&#xA;       x.station_key,&#xA;       w.weather_key,&#xA;       SUM(x.departure),&#xA;       SUM(x.arrival),&#xA;       SUM(x.arrival) - SUM(x.departure),&#xA;       SUM(x.duration_min)&#xA;FROM (&#xA;    -- departures: counted at the start station, in the start hour&#xA;    SELECT f.date_key,&#xA;           f.hour_key,&#xA;           f.start_station_key           AS station_key,&#xA;           DATETRUNC(HOUR, f.started_at) AS obs_hour,&#xA;           1                             AS departure,&#xA;           0                             AS arrival,&#xA;           f.duration_min&#xA;    FROM dwh.FactTrip AS f&#xA;&#xA;    UNION ALL&#xA;&#xA;    -- arrivals: counted at the end station, in the end hour (start + duration)&#xA;    SELECT YEAR(e.ended_at) * 10000 + MONTH(e.ended_at) * 100 + DAY(e.ended_at),&#xA;           DATEPART(HOUR, e.ended_at),&#xA;           f.end_station_key,&#xA;           DATETRUNC(HOUR, e.ended_at),&#xA;           0,&#xA;           1,&#xA;           0&#xA;    FROM dwh.FactTrip AS f&#xA;    CROSS APPLY (SELECT DATEADD(SECOND, CAST(f.duration_min * 60 AS INT), f.started_at)&#xA;                        AS ended_at) AS e&#xA;) AS x&#xA;JOIN dwh.DimWeather AS w ON w.obs_time = x.obs_hour&#xA;GROUP BY x.date_key, x.hour_key, x.station_key, w.weather_key;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Start"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{C6084F16-787D-479E-8D0C-89FB1839400C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Start"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{5C35F7FB-5350-4609-A60F-00F3CE492B39}"
+          SQLTask:SqlStatementSource="INSERT INTO etl.load_log (package_name) VALUES ('J4_LoadDWH');&#xA;&#xA;-- full reload: facts first, then dimensions&#xA;-- (TRUNCATE also resets IDENTITY surrogate keys to 1)&#xA;TRUNCATE TABLE dwh.FactTrip;&#xA;TRUNCATE TABLE dwh.FactStationHour;&#xA;TRUNCATE TABLE dwh.DimDate;&#xA;TRUNCATE TABLE dwh.DimHour;&#xA;TRUNCATE TABLE dwh.DimWeather;&#xA;TRUNCATE TABLE dwh.DimUserType;&#xA;TRUNCATE TABLE dwh.DimBikeType;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{96F92DC4-FF40-4602-901C-FA24040BD5F3}"
+      DTS:From="Package\SQL Start"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SQL DimDate DimHour" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{0ED09F60-D53C-4605-A5AB-CEEFDAEA9443}"
+      DTS:From="Package\SQL DimDate DimHour"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SQL DimStation" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{7BAC2B96-452D-4149-A56E-99A9F308FD0E}"
+      DTS:From="Package\SQL DimStation"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\SQL DimWeather" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{214F78DD-619C-4A46-8CC0-E8B9EF679897}"
+      DTS:From="Package\SQL DimWeather"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\SQL DimUserType DimBikeType" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{E93D5071-A3BB-42E7-AC30-9B5278913E08}"
+      DTS:From="Package\SQL DimUserType DimBikeType"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\DFT Load FactTrip" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{7AC246E5-D2B1-4D8C-A5CD-A197FAA5016E}"
+      DTS:From="Package\DFT Load FactTrip"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\SQL FactStationHour" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{DAAE46E2-C6D1-422F-9FB6-82A387D742F1}"
+      DTS:From="Package\SQL FactStationHour"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 6"
+      DTS:To="Package\SQL End" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{25DADD74-21E9-4E16-A502-0CC99C3D4753}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="Proprietà di propagazione dell’evento"
+          DTS:DTSID="{073C8715-8797-4AC1-B5E8-0FFECDAB2C7B}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL Log failure"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{3F5D1514-A004-4E57-B9AF-0FAD254345C8}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Log failure"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{5C35F7FB-5350-4609-A60F-00F3CE492B39}"
+              SQLTask:SqlStatementSource="UPDATE etl.load_log&#xA;SET finished_at = SYSDATETIME(),&#xA;    status      = 'FAILED'&#xA;WHERE log_id = (SELECT MAX(log_id) FROM etl.load_log&#xA;                WHERE package_name = 'J4_LoadDWH')&#xA;  AND status = 'RUNNING';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="165.6,41.6"
+          Id="Package\DFT Load FactTrip"
+          TopLeft="252.633320447969,411.799997920791" />
+        <NodeLayout
+          Size="186.4,41.6"
+          Id="Package\SQL DimDate DimHour"
+          TopLeft="190.499988935888,116.013332796958" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\SQL DimStation"
+          TopLeft="207.299988935888,185.226665919357" />
+        <NodeLayout
+          Size="230.4,41.6"
+          Id="Package\SQL DimUserType DimBikeType"
+          TopLeft="168.499988935888,323.653332164155" />
+        <NodeLayout
+          Size="160,41.6"
+          Id="Package\SQL DimWeather"
+          TopLeft="203.699988935888,255.306665702396" />
+        <NodeLayout
+          Size="120.8,41.6"
+          Id="Package\SQL End"
+          TopLeft="177.466658106777,546.333331169751" />
+        <NodeLayout
+          Size="176.8,41.6"
+          Id="Package\SQL FactStationHour"
+          TopLeft="211.599991804362,477.799997450709" />
+        <NodeLayout
+          Size="124,41.6"
+          Id="Package\SQL Start"
+          TopLeft="221.699988935888,46.7999996745586" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="283.699988935888,88.3999996745586">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27.6133331223991"
+              Start="0,0"
+              End="0,20.1133331223991">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.1133331223991" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="283.699988935888,157.613332796958">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27.6133331223991"
+              Start="0,0"
+              End="0,20.1133331223991">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.1133331223991" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="283.699988935888,226.826665919357">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,28.4799997830391"
+              Start="0,0"
+              End="0,20.9799997830391">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.9799997830391" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="283.699988935888,296.906665702396">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,26.7466664617592"
+              Start="0,0"
+              End="0,19.2466664617592">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.2466664617592" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="283.699988935888,365.253332164155">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="51.733331512081,46.5466657566359"
+              Start="0,0"
+              End="51.733331512081,39.0466657566359">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.273332878318" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19.273332878318"
+                    Point2="0,23.273332878318"
+                    Point3="4,23.273332878318" />
+                  <mssgle:LineSegment
+                    End="47.733331512081,23.273332878318" />
+                  <mssgle:CubicBezierSegment
+                    Point1="47.733331512081,23.273332878318"
+                    Point2="51.733331512081,23.273332878318"
+                    Point3="51.733331512081,27.273332878318" />
+                  <mssgle:LineSegment
+                    End="51.733331512081,39.0466657566359" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="335.433320447969,453.399997920791">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-35.433328643607,24.399999529918"
+              Start="0,0"
+              End="-35.433328643607,16.899999529918">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,8.19999976495899" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,8.19999976495899"
+                    Point2="0,12.199999764959"
+                    Point3="-4,12.199999764959" />
+                  <mssgle:LineSegment
+                    End="-31.433328643607,12.199999764959" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-31.433328643607,12.199999764959"
+                    Point2="-35.433328643607,12.199999764959"
+                    Point3="-35.433328643607,16.199999764959" />
+                  <mssgle:LineSegment
+                    End="-35.433328643607,16.899999529918" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 6]"
+          TopLeft="299.999991804362,519.399997450709">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-62.1333336975844,26.9333337190413"
+              Start="0,0"
+              End="-62.1333336975844,19.4333337190413">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,9.46666685952067" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,9.46666685952067"
+                    Point2="0,13.4666668595207"
+                    Point3="-4,13.4666668595207" />
+                  <mssgle:LineSegment
+                    End="-58.1333336975844,13.4666668595207" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-58.1333336975844,13.4666668595207"
+                    Point2="-62.1333336975844,13.4666668595207"
+                    Point3="-62.1333336975844,17.4666668595207" />
+                  <mssgle:LineSegment
+                    End="-62.1333336975844,19.4333337190413" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package.EventHandlers[OnError]\SQL Log failure"
+          TopLeft="144.333331182599,130.499998055398" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\DFT Load FactTrip">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="144.8,41.6"
+          Id="Package\DFT Load FactTrip\LKP User type"
+          TopLeft="120.694437849991,409.559999613087" />
+        <NodeLayout
+          Size="129.6,42.4"
+          Id="Package\DFT Load FactTrip\Origine OLE DB"
+          TopLeft="118.194437986585,88.3999993852775" />
+        <NodeLayout
+          Size="143.2,41.6"
+          Id="Package\DFT Load FactTrip\LKP Bike type"
+          TopLeft="118.194437986585,486.599999692639" />
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\DFT Load FactTrip\LKP Start station"
+          TopLeft="118.194437986585,168.03999944675" />
+        <NodeLayout
+          Size="140,41.6"
+          Id="Package\DFT Load FactTrip\LKP Weather"
+          TopLeft="118.194437986585,327.319999569694" />
+        <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\DFT Load FactTrip\Destinazione OLE DB"
+          TopLeft="103.333327687449,573.86666432831" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\DFT Load FactTrip\LKP End station"
+          TopLeft="118.194437986585,248.546666168862" />
+        <EdgeLayout
+          Id="Package\DFT Load FactTrip.Paths[Output corrispondenza ricerca1]"
+          TopLeft="191.394437986585,290.146666168862">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.1733334008322"
+              Start="0,0"
+              End="0,29.6733334008322">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.6733334008322" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-66.78587890625,9.0319792004161,133.5717578125,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load FactTrip.Paths[Output corrispondenza ricerca]"
+          TopLeft="195.394437986585,209.63999944675">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38.9066667221123"
+              Start="0,0"
+              End="0,31.4066667221123">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.4066667221123" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-66.78587890625,9.89864586105615,133.5717578125,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load FactTrip.Paths[Output origine OLE DB]"
+          TopLeft="182.994437986585,130.799999385277">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13.2,37.2400000614723"
+              Start="0,0"
+              End="13.2,29.7400000614723">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.6200000307361" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.6200000307361"
+                    Point2="0,18.6200000307361"
+                    Point3="4,18.6200000307361" />
+                  <mssgle:LineSegment
+                    End="9.20000000000002,18.6200000307361" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9.20000000000002,18.6200000307361"
+                    Point2="13.2,18.6200000307361"
+                    Point3="13.2,22.6200000307361" />
+                  <mssgle:LineSegment
+                    End="13.2,29.7400000614723" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load FactTrip.Paths[Output corrispondenza ricerca4]"
+          TopLeft="191.363882837017,528.199999692639">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,45.6666646356715"
+              Start="0,0"
+              End="0,38.1666646356715">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.1666646356715" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-66.78587890625,13.2786448178358,133.5717578125,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load FactTrip.Paths[Output corrispondenza ricerca3]"
+          TopLeft="191.444437918288,451.159999613087">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35.4400000795523"
+              Start="0,0"
+              End="0,27.9400000795523">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.9400000795523" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-66.78587890625,8.16531253977615,133.5717578125,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load FactTrip.Paths[Output corrispondenza ricerca2]"
+          TopLeft="190.644437918288,368.919999569694">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40.6400000433922"
+              Start="0,0"
+              End="0,33.1400000433922">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.1400000433922" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-66.78587890625,10.7653125216961,133.5717578125,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Load FactTrip\LKP User type">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Load FactTrip\Origine OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Load FactTrip\LKP Bike type">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Load FactTrip\LKP Start station">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Load FactTrip\LKP Weather">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Load FactTrip\Destinazione OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Load FactTrip\LKP End station">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

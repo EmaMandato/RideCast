@@ -1,0 +1,1856 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/25/2026 3:56:25 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MANDI"
+  DTS:CreatorName="MANDI\manum"
+  DTS:DTSID="{517CC485-D607-43BF-9F09-CB771C4C0DBA}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1040"
+  DTS:ObjectName="J2_LoadWeather"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="9"
+  DTS:VersionGUID="{C8117791-0874-4F13-9F01-7E3BCFDEE1CC}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BDF744EA-2105-4744-A8DF-DDC5A8138C78}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="EndDate">
+      <DTS:VariableValue
+        DTS:DataType="8">2026-11-01</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{CD7EBEA0-E49D-4FF0-9117-344B229DA3BA}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="HeavyRainMm">
+      <DTS:VariableValue
+        DTS:DataType="5">2.5</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1FBA44AD-162A-4D15-B28A-59E26DF6FD98}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="RawJsonFolder">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\RideCast\data\raw_json</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{65B7BDE8-9671-4CD9-B38D-B6B146F6FBAC}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="StartDate">
+      <DTS:VariableValue
+        DTS:DataType="8">2026-06-30</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{EC3EACD8-F666-4382-9048-4C3A4D89BB97}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="WeatherLat">
+      <DTS:VariableValue
+        DTS:DataType="8">40.7128</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8E5FCDC3-3E8C-463D-B955-6636AB631053}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="WeatherLon">
+      <DTS:VariableValue
+        DTS:DataType="8">-74.0060</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT Load weather"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Attività Flusso di dati"
+      DTS:DTSID="{2E7CD695-B48F-4AD3-A454-17E031C51780}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT Load weather"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT Load weather\Colonna derivata"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonna derivata;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;0"
+              description="Crea nuovi valori di colonna applicando espressioni alle colonne di input della trasformazione. Creare nuove colonne oppure sovrascrivere quelle esistenti. Ad esempio, concatenare i valori delle colonne 'first name' e 'last name' per creare una colonna 'full name'."
+              name="Colonna derivata"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT Load weather\Colonna derivata.Inputs[Input colonna derivata]"
+                  description="Input della trasformazione Colonna derivata"
+                  name="Input colonna derivata">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load weather\Colonna derivata.Inputs[Input colonna derivata].Columns[Precipitation]"
+                      cachedDataType="r8"
+                      cachedName="Precipitation"
+                      lineageId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[Precipitation]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load weather\Colonna derivata.Outputs[Output colonna derivata]"
+                  description="Output predefinito della trasformazione Colonna derivata"
+                  exclusionGroup="1"
+                  name="Output colonna derivata"
+                  synchronousInputId="Package\DFT Load weather\Colonna derivata.Inputs[Input colonna derivata]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load weather\Colonna derivata.Outputs[Output colonna derivata].Columns[RainClass]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcolo"
+                      errorRowDisposition="FailComponent"
+                      length="10"
+                      lineageId="Package\DFT Load weather\Colonna derivata.Outputs[Output colonna derivata].Columns[RainClass]"
+                      name="RainClass"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Espressione colonna derivata"
+                          name="Expression">[ISNULL](#{Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[Precipitation]}) ? "unknown" : #{Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[Precipitation]} &gt;= @[User::HeavyRainMm] ? "heavy rain" : #{Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[Precipitation]} &gt; 0 ? "light rain" : "dry"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Espressione descrittiva colonna derivata"
+                          expressionType="Notify"
+                          name="FriendlyExpression">ISNULL(Precipitation) ? "unknown" : Precipitation &gt;= @[User::HeavyRainMm] ? "heavy rain" : Precipitation &gt; 0 ? "light rain" : "dry"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load weather\Colonna derivata.Outputs[Output errori colonna derivata]"
+                  description="Output degli errori della trasformazione Colonna derivata"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Output errori colonna derivata"
+                  synchronousInputId="Package\DFT Load weather\Colonna derivata.Inputs[Input colonna derivata]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load weather\Colonna derivata.Outputs[Output errori colonna derivata].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load weather\Colonna derivata.Outputs[Output errori colonna derivata].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load weather\Colonna derivata.Outputs[Output errori colonna derivata].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load weather\Colonna derivata.Outputs[Output errori colonna derivata].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load weather\Destinazione OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destinazione OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;4"
+              description="Destinazione OLE DB"
+              name="Destinazione OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Numero di secondi prima del timeout di un comando. Il valore 0 indica nessun timeout."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowset">[stage].[weather_hourly]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica la variabile contenente il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL da eseguire."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la tabella codici della colonna da utilizzare quando l'origine dati non rende disponibili informazioni sulla tabella codici."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forza l'utilizzo del valore della proprietà DefaultCodePage per la descrizione di dati di tipo carattere."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la modalità utilizzata per accedere al database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se i valori specificati per le colonne Identity verranno copiati nella destinazione. Se false, i valori delle colonne Identity verranno generati automaticamente nella destinazione. Applicabile solo se è abilitato il caricamento rapido."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se per le colonne con valori Null, tali valori verranno inseriti nella destinazione. Se false, per le colonne con valori Null verranno inseriti i valori predefiniti corrispondenti nella destinazione. Applicabile solo se è attivato il caricamento rapido."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica le opzioni da utilizzare con il caricamento rapido. Applicabile solo se è attivato il caricamento rapido."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica se vengono eseguiti commit durante l'inserimento dei dati. Il valore 0 indica che verrà eseguito un solo commit al termine dell'inserimento dei dati. Applicabile solo se è attivato il caricamento rapido."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load weather\Destinazione OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{5C35F7FB-5350-4609-A60F-00F3CE492B39}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.RideCast]"
+                  description="Connessione di run-time OLE DB utilizzata per accedere al database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB]"
+                  errorOrTruncationOperation="Inserimento"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Input destinazione OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[ObsTime]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="ObsTime"
+                      externalMetadataColumnId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[obs_time]"
+                      lineageId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[ObsTime]" />
+                    <inputColumn
+                      refId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[Temperature]"
+                      cachedDataType="r8"
+                      cachedName="Temperature"
+                      externalMetadataColumnId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[temperature_c]"
+                      lineageId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[Temperature]" />
+                    <inputColumn
+                      refId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[Precipitation]"
+                      cachedDataType="r8"
+                      cachedName="Precipitation"
+                      externalMetadataColumnId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[precipitation_mm]"
+                      lineageId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[Precipitation]" />
+                    <inputColumn
+                      refId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[Rain]"
+                      cachedDataType="r8"
+                      cachedName="Rain"
+                      externalMetadataColumnId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[rain_mm]"
+                      lineageId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[Rain]" />
+                    <inputColumn
+                      refId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[WindSpeed]"
+                      cachedDataType="r8"
+                      cachedName="WindSpeed"
+                      externalMetadataColumnId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[wind_speed_kmh]"
+                      lineageId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[WindSpeed]" />
+                    <inputColumn
+                      refId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[CloudCover]"
+                      cachedDataType="r8"
+                      cachedName="CloudCover"
+                      externalMetadataColumnId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[cloud_cover_pct]"
+                      lineageId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[CloudCover]" />
+                    <inputColumn
+                      refId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[WeatherCode]"
+                      cachedDataType="i4"
+                      cachedName="WeatherCode"
+                      externalMetadataColumnId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[weather_code]"
+                      lineageId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[WeatherCode]" />
+                    <inputColumn
+                      refId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[RainClass]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="RainClass"
+                      externalMetadataColumnId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[rain_class]"
+                      lineageId="Package\DFT Load weather\Colonna derivata.Outputs[Output colonna derivata].Columns[RainClass]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[obs_time]"
+                      dataType="dbTimeStamp2"
+                      name="obs_time" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[temperature_c]"
+                      dataType="numeric"
+                      name="temperature_c"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[precipitation_mm]"
+                      dataType="numeric"
+                      name="precipitation_mm"
+                      precision="6"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[rain_mm]"
+                      dataType="numeric"
+                      name="rain_mm"
+                      precision="6"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[wind_speed_kmh]"
+                      dataType="numeric"
+                      name="wind_speed_kmh"
+                      precision="6"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[cloud_cover_pct]"
+                      dataType="numeric"
+                      name="cloud_cover_pct"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[weather_code]"
+                      dataType="i4"
+                      name="weather_code" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[rain_class]"
+                      dataType="wstr"
+                      length="20"
+                      name="rain_class" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load weather\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Output errori destinazione OLE DB"
+                  synchronousInputId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load weather\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load weather\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load weather\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load weather\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load weather\Script Component"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Includes and runs custom script code. For example, apply a business rule that limits the range of valid values in an &quot;income&quot; column or add values in two columns and calculate the average of the sum.;Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;14"
+              description="Includes and runs custom script code. For example, apply a business rule that limits the range of valid values in an &quot;income&quot; column or add values in two columns and calculate the average of the sum."
+              name="Script Component"
+              version="14">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Stores the source code of the component"
+                  isArray="true"
+                  name="SourceCode"
+                  state="cdata">
+                  <arrayElements
+                    arrayElementCount="30">
+                    <arrayElement
+                      dataType="System.String"><![CDATA[ComponentWrapper.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[/* THIS IS AUTO-GENERATED CODE THAT WILL BE OVERWRITTEN! DO NOT EDIT!
+*  Microsoft SQL Server Integration Services component wrapper
+*  This module defines the base class for your component
+*  THIS IS AUTO-GENERATED CODE THAT WILL BE OVERWRITTEN! DO NOT EDIT! */
+
+using System;
+using System.Data;
+using Microsoft.SqlServer.Dts.Pipeline;
+using Microsoft.SqlServer.Dts.Pipeline.Wrapper;
+using Microsoft.SqlServer.Dts.Runtime.Wrapper;
+
+public class UserComponent: ScriptComponent
+{
+    public Connections Connections;
+    public Variables Variables;
+    public UserComponent()
+    {
+        Connections = new Connections(this);
+        Variables = new Variables(this);
+    }
+
+    public Output0Buffer Output0Buffer;
+
+    public virtual void FinishOutputs()
+    {
+    }
+
+    private void MarkOutputsFinished()
+    {
+
+        if (null != Output0Buffer)
+        {
+            Output0Buffer.SetEndOfRowset();
+            Output0Buffer = null;
+        }
+
+    }
+
+    public override void PrimeOutput(int Outputs, int[] OutputIDs, PipelineBuffer[] Buffers, OutputNameMap OutputMap)
+    {
+       for(int Idx = 0; Idx < Outputs; Idx++)
+       {
+            if(OutputIDs[Idx] == GetOutputID(OutputMap, @"Output 0"))
+            {
+                Output0Buffer = new Output0Buffer(Buffers[Idx], GetColumnIndexes(OutputIDs[Idx]), OutputMap);
+            }
+        }
+
+        CreateNewOutputRows();
+
+        FinishOutputs();
+        MarkOutputsFinished();
+
+    }
+
+    public virtual void CreateNewOutputRows()
+    {
+    }
+
+}
+
+public class Connections
+{
+    ScriptComponent ParentComponent;
+
+    public Connections(ScriptComponent Component)
+    {
+        ParentComponent = Component;
+    }
+
+}
+
+public class Variables
+{
+    ScriptComponent ParentComponent;
+
+    public Variables(ScriptComponent Component)
+    {
+        ParentComponent = Component;
+    }
+
+    public String EndDate
+    {
+        get
+        {
+            return (String)(ParentComponent.ReadOnlyVariables["EndDate"].GetValueWithContext(ScriptComponent.EvaluatorContext));
+        }
+    }
+
+    public String RawJsonFolder
+    {
+        get
+        {
+            return (String)(ParentComponent.ReadOnlyVariables["RawJsonFolder"].GetValueWithContext(ScriptComponent.EvaluatorContext));
+        }
+    }
+
+    public String StartDate
+    {
+        get
+        {
+            return (String)(ParentComponent.ReadOnlyVariables["StartDate"].GetValueWithContext(ScriptComponent.EvaluatorContext));
+        }
+    }
+
+    public String WeatherLat
+    {
+        get
+        {
+            return (String)(ParentComponent.ReadOnlyVariables["WeatherLat"].GetValueWithContext(ScriptComponent.EvaluatorContext));
+        }
+    }
+
+    public String WeatherLon
+    {
+        get
+        {
+            return (String)(ParentComponent.ReadOnlyVariables["WeatherLon"].GetValueWithContext(ScriptComponent.EvaluatorContext));
+        }
+    }
+
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\Resources.resx]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+</root>]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[main.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[#region Help:  Introduction to the Script Component
+/* The Script Component allows you to perform virtually any operation that can be accomplished in
+ * a .Net application within the context of an Integration Services data flow.
+ *
+ * Expand the other regions which have "Help" prefixes for examples of specific ways to use
+ * Integration Services features within this script component. */
+#endregion
+
+#region Namespaces
+using Microsoft.SqlServer.Dts.Pipeline.Wrapper;
+using Microsoft.SqlServer.Dts.Runtime.Wrapper;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Globalization;
+using System.IO;
+using System.Net;
+using System.Text;
+using System.Web.Script.Serialization;
+#endregion
+
+/// <summary>
+/// This is the class to which to add your code.  Do not change the name, attributes, or parent
+/// of this class.
+/// </summary>
+[Microsoft.SqlServer.Dts.Pipeline.SSISScriptComponentEntryPointAttribute]
+public class ScriptMain : UserComponent
+{
+    #region Help:  Using Integration Services variables and parameters
+    /* To use a variable in this script, first ensure that the variable has been added to
+     * either the list contained in the ReadOnlyVariables property or the list contained in
+     * the ReadWriteVariables property of this script component, according to whether or not your
+     * code needs to write into the variable.  To do so, save this script, close this instance of
+     * Visual Studio, and update the ReadOnlyVariables and ReadWriteVariables properties in the
+     * Script Transformation Editor window.
+     * To use a parameter in this script, follow the same steps. Parameters are always read-only.
+     *
+     * Example of reading from a variable or parameter:
+     *  DateTime startTime = Variables.MyStartTime;
+     *
+     * Example of writing to a variable:
+     *  Variables.myStringVariable = "new value";
+     */
+    #endregion
+
+    #region Help:  Using Integration Services Connnection Managers
+    /* Some types of connection managers can be used in this script component.  See the help topic
+     * "Working with Connection Managers Programatically" for details.
+     *
+     * To use a connection manager in this script, first ensure that the connection manager has
+     * been added to either the list of connection managers on the Connection Managers page of the
+     * script component editor.  To add the connection manager, save this script, close this instance of
+     * Visual Studio, and add the Connection Manager to the list.
+     *
+     * If the component needs to hold a connection open while processing rows, override the
+     * AcquireConnections and ReleaseConnections methods.
+     * 
+     * Example of using an ADO.Net connection manager to acquire a SqlConnection:
+     *  object rawConnection = Connections.SalesDB.AcquireConnection(transaction);
+     *  SqlConnection salesDBConn = (SqlConnection)rawConnection;
+     *
+     * Example of using a File connection manager to acquire a file path:
+     *  object rawConnection = Connections.Prices_zip.AcquireConnection(transaction);
+     *  string filePath = (string)rawConnection;
+     *
+     * Example of releasing a connection manager:
+     *  Connections.SalesDB.ReleaseConnection(rawConnection);
+     */
+    #endregion
+
+    #region Help:  Firing Integration Services Events
+    /* This script component can fire events.
+     *
+     * Example of firing an error event:
+     *  ComponentMetaData.FireError(10, "Process Values", "Bad value", "", 0, out cancel);
+     *
+     * Example of firing an information event:
+     *  ComponentMetaData.FireInformation(10, "Process Values", "Processing has started", "", 0, fireAgain);
+     *
+     * Example of firing a warning event:
+     *  ComponentMetaData.FireWarning(10, "Process Values", "No rows were received", "", 0);
+     */
+    #endregion
+
+    /// <summary>
+    /// This method is called once, before rows begin to be processed in the data flow.
+    ///
+    /// You can remove this method if you don't need to do anything here.
+    /// </summary>
+    public override void PreExecute()
+    {
+        base.PreExecute();
+        /*
+         * Add your code here
+         */
+    }
+
+    /// <summary>
+    /// This method is called after all the rows have passed through this component.
+    ///
+    /// You can delete this method if you don't need to do anything here.
+    /// </summary>
+    public override void PostExecute()
+    {
+        base.PostExecute();
+        /*
+         * Add your code here
+         */
+    }
+
+    public override void CreateNewOutputRows()
+    {
+        // 1) Build the API request from the package variables
+        string url = "https://archive-api.open-meteo.com/v1/archive"
+            + "?latitude=" + Variables.WeatherLat
+            + "&longitude=" + Variables.WeatherLon
+            + "&start_date=" + Variables.StartDate
+            + "&end_date=" + Variables.EndDate
+            + "&hourly=temperature_2m,precipitation,rain,wind_speed_10m,cloud_cover,weather_code"
+            + "&timezone=America%2FNew_York";
+
+        // 2) Download the JSON
+        ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+        string json;
+        using (var wc = new WebClient())
+        {
+            wc.Encoding = Encoding.UTF8;
+            json = wc.DownloadString(url);
+        }
+
+        // 3) Raw layer: save the original response to a file
+        string rawFile = Path.Combine(Variables.RawJsonFolder,
+            "weather_" + Variables.StartDate + "_" + Variables.EndDate + ".json");
+        File.WriteAllText(rawFile, json, Encoding.UTF8);
+
+        // 4) Parse: "hourly" contains parallel arrays, one per variable
+        var ser = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
+        var root = (Dictionary<string, object>)ser.DeserializeObject(json);
+        var hourly = (Dictionary<string, object>)root["hourly"];
+        var time = (object[])hourly["time"];
+        var temp = (object[])hourly["temperature_2m"];
+        var prec = (object[])hourly["precipitation"];
+        var rain = (object[])hourly["rain"];
+        var wind = (object[])hourly["wind_speed_10m"];
+        var cloud = (object[])hourly["cloud_cover"];
+        var code = (object[])hourly["weather_code"];
+
+        // 5) One output row per hour; a missing value stays NULL, never 0
+        for (int i = 0; i < time.Length; i++)
+        {
+            Output0Buffer.AddRow();
+            Output0Buffer.ObsTime = DateTime.ParseExact((string)time[i],
+                "yyyy-MM-dd'T'HH:mm", CultureInfo.InvariantCulture);
+
+            double? v;
+            v = D(temp[i]); if (v.HasValue) Output0Buffer.Temperature = v.Value; else Output0Buffer.Temperature_IsNull = true;
+            v = D(prec[i]); if (v.HasValue) Output0Buffer.Precipitation = v.Value; else Output0Buffer.Precipitation_IsNull = true;
+            v = D(rain[i]); if (v.HasValue) Output0Buffer.Rain = v.Value; else Output0Buffer.Rain_IsNull = true;
+            v = D(wind[i]); if (v.HasValue) Output0Buffer.WindSpeed = v.Value; else Output0Buffer.WindSpeed_IsNull = true;
+            v = D(cloud[i]); if (v.HasValue) Output0Buffer.CloudCover = v.Value; else Output0Buffer.CloudCover_IsNull = true;
+
+            if (code[i] == null) Output0Buffer.WeatherCode_IsNull = true;
+            else Output0Buffer.WeatherCode = Convert.ToInt32(code[i], CultureInfo.InvariantCulture);
+        }
+    }
+
+    // Converts a JSON number to double; JSON null stays null
+    private static double? D(object value)
+    {
+        if (value == null) return null;
+        return Convert.ToDouble(value, CultureInfo.InvariantCulture);
+    }
+
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[BufferWrapper.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[/* THIS IS AUTO-GENERATED CODE THAT WILL BE OVERWRITTEN! DO NOT EDIT!
+*  Microsoft SQL Server Integration Services buffer wrappers
+*  This module defines classes for accessing data flow buffers
+*  THIS IS AUTO-GENERATED CODE THAT WILL BE OVERWRITTEN! DO NOT EDIT! */
+
+
+
+using System;
+using System.Data;
+using Microsoft.SqlServer.Dts.Pipeline;
+using Microsoft.SqlServer.Dts.Pipeline.Wrapper;
+
+public class Output0Buffer: ScriptBuffer
+
+{
+    public Output0Buffer(PipelineBuffer Buffer, int[] BufferColumnIndexes, OutputNameMap OutputMap)
+        : base(Buffer, BufferColumnIndexes, OutputMap)
+    {
+    }
+
+    public Int32 WeatherCode
+    {
+        set
+        {
+            this[0] = value;
+        }
+    }
+    public bool WeatherCode_IsNull
+    {
+        set
+        {
+            if (value)
+            {
+                SetNull(0);
+            }
+            else
+            {
+                throw new InvalidOperationException("IsNull property cannot be set to False. Assign a value to the column instead.");
+            }
+        }
+    }
+
+    public Double CloudCover
+    {
+        set
+        {
+            this[1] = value;
+        }
+    }
+    public bool CloudCover_IsNull
+    {
+        set
+        {
+            if (value)
+            {
+                SetNull(1);
+            }
+            else
+            {
+                throw new InvalidOperationException("IsNull property cannot be set to False. Assign a value to the column instead.");
+            }
+        }
+    }
+
+    public Double WindSpeed
+    {
+        set
+        {
+            this[2] = value;
+        }
+    }
+    public bool WindSpeed_IsNull
+    {
+        set
+        {
+            if (value)
+            {
+                SetNull(2);
+            }
+            else
+            {
+                throw new InvalidOperationException("IsNull property cannot be set to False. Assign a value to the column instead.");
+            }
+        }
+    }
+
+    public Double Rain
+    {
+        set
+        {
+            this[3] = value;
+        }
+    }
+    public bool Rain_IsNull
+    {
+        set
+        {
+            if (value)
+            {
+                SetNull(3);
+            }
+            else
+            {
+                throw new InvalidOperationException("IsNull property cannot be set to False. Assign a value to the column instead.");
+            }
+        }
+    }
+
+    public Double Precipitation
+    {
+        set
+        {
+            this[4] = value;
+        }
+    }
+    public bool Precipitation_IsNull
+    {
+        set
+        {
+            if (value)
+            {
+                SetNull(4);
+            }
+            else
+            {
+                throw new InvalidOperationException("IsNull property cannot be set to False. Assign a value to the column instead.");
+            }
+        }
+    }
+
+    public Double Temperature
+    {
+        set
+        {
+            this[5] = value;
+        }
+    }
+    public bool Temperature_IsNull
+    {
+        set
+        {
+            if (value)
+            {
+                SetNull(5);
+            }
+            else
+            {
+                throw new InvalidOperationException("IsNull property cannot be set to False. Assign a value to the column instead.");
+            }
+        }
+    }
+
+    public DateTime ObsTime
+    {
+        set
+        {
+            this[6] = value;
+        }
+    }
+    public bool ObsTime_IsNull
+    {
+        set
+        {
+            if (value)
+            {
+                SetNull(6);
+            }
+            else
+            {
+                throw new InvalidOperationException("IsNull property cannot be set to False. Assign a value to the column instead.");
+            }
+        }
+    }
+
+    new public void AddRow()
+    {
+        base.AddRow();
+    }
+
+    new public void SetEndOfRowset()
+    {
+        base.SetEndOfRowset();
+    }
+
+    new public bool EndOfRowset()
+    {
+        return base.EndOfRowset();
+    }
+
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\Settings.Designer.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[//------------------------------------------------------------------------------
+// <auto-generated>
+//     This code was generated by a tool.
+//
+//     Changes to this file may cause incorrect behavior and will be lost if
+//     the code is regenerated.
+// </auto-generated>
+//------------------------------------------------------------------------------
+
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="SC_15df6bec659f4de891296b7908ea3c8b.Properties.Settings.get_Default():SC_15df6bec659f4de891296b7908ea3c8b.Properties.Sett" +
+    "ings")]
+
+namespace SC_15df6bec659f4de891296b7908ea3c8b.Properties {
+    
+    
+    internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
+        
+        [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+        private static Settings defaultInstance = new Settings();
+        
+        public static Settings Default {
+            get {
+                return defaultInstance;
+            }
+        }
+    }
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[SC_15df6bec659f4de891296b7908ea3c8b.csproj]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectTypeGuids>{30D016F9-3734-4E33-A861-5E7D899E18F3};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{807BAE93-72BE-40D2-BED1-D40B763353EF}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SC_15df6bec659f4de891296b7908ea3c8b</RootNamespace>
+    <AssemblyName>SC_15df6bec659f4de891296b7908ea3c8b</AssemblyName>
+    <TargetFrameworkVersion>v4.7</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
+    <TargetFrameworkProfile></TargetFrameworkProfile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>.\bin\Debug\</OutputPath>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugSymbols>false</DebugSymbols>
+    <Optimize>true</Optimize>
+    <OutputPath>.\bin\Release\</OutputPath>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.SqlServer.TxScript, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.SqlServer.DTSRuntimeWrap, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.SqlServer.DTSPipelineWrap, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.SqlServer.PipelineHost, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Compile Include="main.cs" />
+    <Compile Include="BufferWrapper.cs" />
+    <Compile Include="ComponentWrapper.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <!-- Include the build rules for a C# project.-->
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- This section defines VSTA properties that describe the host-changable project properties. -->
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{30D016F9-3734-4E33-A861-5E7D899E18F3}">
+        <ProjectProperties HostName="VSTAHostName" HostPackage="{B3A685AA-7EAF-4BC6-9940-57959FA5AC07}" ApplicationType="usd" Language="cs" TemplatesPath="" />
+        <Host Name="ScriptComponent" IconIndex="0" />
+        <ProjectClient>
+          <HostIdentifier>SSIS_SC170</HostIdentifier>
+        </ProjectClient>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Project]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF16LE]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[<?xml version="1.0" encoding="UTF-16" standalone="yes"?>
+<c:Project xmlns:c="http://schemas.microsoft.com/codeprojectml/2010/08/main" xmlns:msb="http://schemas.microsoft.com/developer/msbuild/2003" runtimeVersion="4.0" schemaVersion="1.0">
+  <msb:PropertyGroup>
+    <msb:CodeName>SC_15df6bec659f4de891296b7908ea3c8b</msb:CodeName>
+    <msb:Language>msBuild</msb:Language>
+    <msb:DisplayName>SC_15df6bec659f4de891296b7908ea3c8b</msb:DisplayName>
+    <msb:ProjectId>{5ECCDD59-F475-481A-B144-E41995A9A2A2}</msb:ProjectId>
+  </msb:PropertyGroup>
+  <msb:ItemGroup>
+    <msb:Project Include="SC_15df6bec659f4de891296b7908ea3c8b.csproj" />
+    <msb:File Include="Properties\Settings.settings" />
+    <msb:File Include="Properties\AssemblyInfo.cs" />
+    <msb:File Include="main.cs" />
+    <msb:File Include="BufferWrapper.cs" />
+    <msb:File Include="ComponentWrapper.cs" />
+    <msb:File Include="Properties\Resources.resx" />
+    <msb:File Include="Properties\Resources.Designer.cs" />
+    <msb:File Include="Properties\Settings.Designer.cs" />
+  </msb:ItemGroup>
+</c:Project>]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\AssemblyInfo.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[using System.Reflection;
+using System.Runtime.CompilerServices;
+
+//
+// General Information about an assembly is controlled through the following 
+// set of attributes. Change these attribute values to modify the information
+// associated with an assembly.
+//
+[assembly: AssemblyTitle("SC_15df6bec659f4de891296b7908ea3c8b")]
+[assembly: AssemblyDescription("")]
+[assembly: AssemblyConfiguration("")]
+[assembly: AssemblyCompany("")]
+[assembly: AssemblyProduct("SC_15df6bec659f4de891296b7908ea3c8b")]
+[assembly: AssemblyCopyright("Copyright @  2026")]
+[assembly: AssemblyTrademark("")]
+[assembly: AssemblyCulture("")]
+//
+// Version information for an assembly consists of the following four values:
+//
+//      Major Version
+//      Minor Version 
+//      Build Number
+//      Revision
+//
+// You can specify all the values or you can default the Revision and Build Numbers 
+// by using the '*' as shown below:
+
+[assembly: AssemblyVersion("1.0.0.0")]
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\Settings.settings]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[<?xml version='1.0' encoding='iso-8859-1'?>
+<SettingsFile xmlns="uri:settings" CurrentProfile="(Default)">
+  <Profiles>
+    <Profile Name="(Default)" />
+  </Profiles>
+  <Settings />
+</SettingsFile>]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\Resources.Designer.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[//------------------------------------------------------------------------------
+// <auto-generated>
+//     This code was generated by a tool.
+//
+//     Changes to this file may cause incorrect behavior and will be lost if
+//     the code is regenerated.
+// </auto-generated>
+//------------------------------------------------------------------------------
+
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="SC_15df6bec659f4de891296b7908ea3c8b.Properties.Resources.get_ResourceManager():System.Resources.Resou" +
+    "rceManager")]
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="SC_15df6bec659f4de891296b7908ea3c8b.Properties.Resources.get_Culture():System.Globalization.CultureIn" +
+    "fo")]
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="SC_15df6bec659f4de891296b7908ea3c8b.Properties.Resources.set_Culture(System.Globalization.CultureInfo" +
+    "):Void")]
+
+namespace SC_15df6bec659f4de891296b7908ea3c8b.Properties {
+    
+    
+    /// <summary>
+    ///   A strongly-typed resource class, for looking up localized strings, etc.
+    /// </summary>
+    // This class was auto-generated by the StronglyTypedResourceBuilder
+    // class via a tool like ResGen or Visual Studio.
+    // To add or remove a member, edit your .ResX file then rerun ResGen
+    // with the /str option, or rebuild your VS project.
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+    internal class Resources {
+        
+        private static global::System.Resources.ResourceManager resourceMan;
+        
+        private static global::System.Globalization.CultureInfo resourceCulture;
+        
+        [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
+        internal Resources() {
+        }
+        
+        /// <summary>
+        ///   Returns the cached ResourceManager instance used by this class.
+        /// </summary>
+        [global::System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        internal static global::System.Resources.ResourceManager ResourceManager {
+            get {
+                if ((resourceMan == null)) {
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("SC_15df6bec659f4de891296b7908ea3c8b.Properties.Resources", typeof(Resources).Assembly);
+                    resourceMan = temp;
+                }
+                return resourceMan;
+            }
+        }
+        
+        /// <summary>
+        ///   Overrides the current thread's CurrentUICulture property for all
+        ///   resource lookups using this strongly typed resource class.
+        /// </summary>
+        [global::System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        internal static global::System.Globalization.CultureInfo Culture {
+            get {
+                return resourceCulture;
+            }
+            set {
+                resourceCulture = value;
+            }
+        }
+    }
+}
+]]></arrayElement>
+                  </arrayElements>
+                </property>
+                <property
+                  dataType="System.String"
+                  description="Stores the binary representation of the component"
+                  isArray="true"
+                  name="BinaryCode"
+                  state="cdata">
+                  <arrayElements
+                    arrayElementCount="2">
+                    <arrayElement
+                      dataType="System.String"><![CDATA[SC_15df6bec659f4de891296b7908ea3c8b.dll]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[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
+BQQJAB8HAQARAB8HBgAZAB8HCgApAB8HEAAxAB8HEAA5AB8HEABBAB8HEABJAB8HEABRAB8HEABZ
+AB8HEABhAB8HEABpAB8HBgCxAB8HBgDRAB8HFQDhAB8HBgCpANcDBgCpAOIDBgDpAJoINgDxADMF
+PAB5AB8HBgABAVoAQgB5AAsESAB5ADIETwAJAQICBgARAV8BVAAZAXoJWgAhAR8HBgAhAUYEAQAh
+AawIYwAMAEgFcADBANUBegChAKEIfwAcAPgDjwAcAO4DkwA5AUUAmAA5ARgBqAAcAB8HsACJAB8H
+tgCJAFEFwACJACsFAQBJAR8HEACJAMsJBgCJAMkIBgCJAMwIjwCpAB8HBgCpAGwAygCpACUI0QBx
+AB8HBgCpAPsH1wBZAUgF3QCpALYJ5ABhAYcJ6gB5ATMB8QB5AdIJ+gC5AB8HAAHZAB8HBgAuAAsA
+pgEuABMArwEuABsAzgEuACMA1wEuACsAAAIuADMAAAIuADsAAAIuAEMA1wEuAEsABgIuAFMAAAIu
+AFsAHQJDAGMAZwLjAGsAZwIBAXsAZwKJAnMAzgGpAnMAzgEbAKAAxgADAAEABgAPAAcAFAAIABYA
+AAAAAYIBAACvBIYBAAD/BooBAAAZBYYBAADOAIoBAACaBIYBAAB8BYoBAADwBIYBAACpBYoBAAAA
+BYYBAAChAYoBAADZBIYBAABXAY4BAADGBIYBAAAOApMBAABzBpMBAAAaApMBAACPCJMBAACFBZMB
+AACvBpcBAADiAZwBAADcCKEBAQAHAAMAAQAIAAUAAQAJAAcAAQAKAAkAAQALAAsAAQAMAA0AAQAN
+AA8AAQAOABEAAQAPABMAAQAQABUAAQARABcAAQASABkAAQATABsAAQAUAB0AAgAfAB8AAgAgACEA
+AgAhACMAAgAiACUAAgAjACcAAgAlACkAAgAmACsAAQAnACsAAgAoAC0AaAB3AIkABIAAAAEAAAAA
+AAAAAAAAAAAAggAAAAQAAAAAAAAAAAAAAAgBpgAAAAAAEQAAAAAAAAAAAAAAEQEcCQAAAAAEAAAA
+AAAAAAAAAAAIAVoFAAAAABEAAAAAAAAAAAAAABEBQQkAAAAABAAAAAAAAAAAAAAAGgE/CAAAAAAR
+AAAAAAAAAAAAAAARATwGAAAAAAAAAAABAAAAegcAAAAAAElEVFNWYXJpYWJsZTEwMABJRFRTVmFy
+aWFibGVzMTAwAElEVFNFdmFsdWF0b3JDb250ZXh0MTAwAE51bGxhYmxlYDEAVG9JbnQzMgBEaWN0
+aW9uYXJ5YDIAZ2V0X1VURjgAPE1vZHVsZT4AR2V0T3V0cHV0SUQAU3lzdGVtLklPAFNDXzE1ZGY2
+YmVjNjU5ZjRkZTg5MTI5NmI3OTA4ZWEzYzhiAG1zY29ybGliAFN5c3RlbS5Db2xsZWN0aW9ucy5H
+ZW5lcmljAHNldF9XaW5kU3BlZWQATWFya091dHB1dHNGaW5pc2hlZABkZWZhdWx0SW5zdGFuY2UA
+c2V0X1dlYXRoZXJDb2RlAElEaXNwb3NhYmxlAFRvRG91YmxlAFJ1bnRpbWVUeXBlSGFuZGxlAEdl
+dFR5cGVGcm9tSGFuZGxlAEZpbGUARGF0ZVRpbWUAc2V0X09ic1RpbWUAQ29tYmluZQBNaWNyb3Nv
+ZnQuU3FsU2VydmVyLkR0cy5QaXBlbGluZQBTZWN1cml0eVByb3RvY29sVHlwZQBzZXRfVGVtcGVy
+YXR1cmUAZ2V0X0N1bHR1cmUAc2V0X0N1bHR1cmUAcmVzb3VyY2VDdWx0dXJlAGdldF9JbnZhcmlh
+bnRDdWx0dXJlAEFwcGxpY2F0aW9uU2V0dGluZ3NCYXNlAERpc3Bvc2UAZ2V0X0VuZERhdGUAZ2V0
+X1N0YXJ0RGF0ZQBFZGl0b3JCcm93c2FibGVTdGF0ZQBDb21waWxlckdlbmVyYXRlZEF0dHJpYnV0
+ZQBEZWJ1Z2dlck5vblVzZXJDb2RlQXR0cmlidXRlAERlYnVnZ2FibGVBdHRyaWJ1dGUARWRpdG9y
+QnJvd3NhYmxlQXR0cmlidXRlAEFzc2VtYmx5VGl0bGVBdHRyaWJ1dGUAQXNzZW1ibHlUcmFkZW1h
+cmtBdHRyaWJ1dGUAVGFyZ2V0RnJhbWV3b3JrQXR0cmlidXRlAEFzc2VtYmx5Q29uZmlndXJhdGlv
+bkF0dHJpYnV0ZQBBc3NlbWJseURlc2NyaXB0aW9uQXR0cmlidXRlAENvbXBpbGF0aW9uUmVsYXhh
+dGlvbnNBdHRyaWJ1dGUAQXNzZW1ibHlQcm9kdWN0QXR0cmlidXRlAEFzc2VtYmx5Q29weXJpZ2h0
+QXR0cmlidXRlAFNTSVNTY3JpcHRDb21wb25lbnRFbnRyeVBvaW50QXR0cmlidXRlAEFzc2VtYmx5
+Q29tcGFueUF0dHJpYnV0ZQBSdW50aW1lQ29tcGF0aWJpbGl0eUF0dHJpYnV0ZQBQcmVFeGVjdXRl
+AFBvc3RFeGVjdXRlAGdldF9WYWx1ZQBnZXRfSGFzVmFsdWUAdmFsdWUAc2V0X0VuY29kaW5nAFN5
+c3RlbS5SdW50aW1lLlZlcnNpb25pbmcARG93bmxvYWRTdHJpbmcAUGF0aABzZXRfTWF4SnNvbkxl
+bmd0aABTeXN0ZW0uQ29tcG9uZW50TW9kZWwAU0NfMTVkZjZiZWM2NTlmNGRlODkxMjk2Yjc5MDhl
+YTNjOGIuZGxsAHNldF9XaW5kU3BlZWRfSXNOdWxsAHNldF9XZWF0aGVyQ29kZV9Jc051bGwAc2V0
+X09ic1RpbWVfSXNOdWxsAHNldF9UZW1wZXJhdHVyZV9Jc051bGwAc2V0X1JhaW5fSXNOdWxsAHNl
+dF9QcmVjaXBpdGF0aW9uX0lzTnVsbABzZXRfQ2xvdWRDb3Zlcl9Jc051bGwAU2V0TnVsbABzZXRf
+U2VjdXJpdHlQcm90b2NvbABnZXRfSXRlbQBzZXRfSXRlbQBTeXN0ZW0AcmVzb3VyY2VNYW4AU2Ny
+aXB0TWFpbgBzZXRfUmFpbgBnZXRfV2VhdGhlckxvbgBTeXN0ZW0uQ29uZmlndXJhdGlvbgBzZXRf
+UHJlY2lwaXRhdGlvbgBTeXN0ZW0uR2xvYmFsaXphdGlvbgBTeXN0ZW0uV2ViLlNjcmlwdC5TZXJp
+YWxpemF0aW9uAFN5c3RlbS5SZWZsZWN0aW9uAEludmFsaWRPcGVyYXRpb25FeGNlcHRpb24AQ3Vs
+dHVyZUluZm8AT3V0cHV0TmFtZU1hcABPdXRwdXRNYXAATWljcm9zb2Z0LlNxbFNlcnZlci5EVFNS
+dW50aW1lV3JhcABJRm9ybWF0UHJvdmlkZXIAZ2V0X1Jhd0pzb25Gb2xkZXIAT3V0cHV0MEJ1ZmZl
+cgBQaXBlbGluZUJ1ZmZlcgBTY3JpcHRCdWZmZXIAZ2V0X1Jlc291cmNlTWFuYWdlcgBTZXJ2aWNl
+UG9pbnRNYW5hZ2VyAE1pY3Jvc29mdC5TcWxTZXJ2ZXIuRHRzLlJ1bnRpbWUuV3JhcHBlcgBzZXRf
+Q2xvdWRDb3ZlcgBKYXZhU2NyaXB0U2VyaWFsaXplcgAuY3RvcgAuY2N0b3IAT3V0cHV0SURzAFN5
+c3RlbS5EaWFnbm9zdGljcwBTeXN0ZW0uUnVudGltZS5Db21waWxlclNlcnZpY2VzAFN5c3RlbS5S
+ZXNvdXJjZXMAU0NfMTVkZjZiZWM2NTlmNGRlODkxMjk2Yjc5MDhlYTNjOGIuUHJvcGVydGllcy5S
+ZXNvdXJjZXMucmVzb3VyY2VzAERlYnVnZ2luZ01vZGVzAFNDXzE1ZGY2YmVjNjU5ZjRkZTg5MTI5
+NmI3OTA4ZWEzYzhiLlByb3BlcnRpZXMAZ2V0X1JlYWRPbmx5VmFyaWFibGVzAEJ1ZmZlckNvbHVt
+bkluZGV4ZXMAR2V0Q29sdW1uSW5kZXhlcwBTZXR0aW5ncwBTeXN0ZW0uV2ViLkV4dGVuc2lvbnMA
+Q29ubmVjdGlvbnMAQnVmZmVycwBGaW5pc2hPdXRwdXRzAENyZWF0ZU5ld091dHB1dFJvd3MAZ2V0
+X1dlYXRoZXJMYXQAQ29uY2F0AFBhcnNlRXhhY3QARGVzZXJpYWxpemVPYmplY3QAU3lzdGVtLk5l
+dABTZXRFbmRPZlJvd3NldABnZXRfRGVmYXVsdABXZWJDbGllbnQAVXNlckNvbXBvbmVudABQYXJl
+bnRDb21wb25lbnQAU2NyaXB0Q29tcG9uZW50AE1pY3Jvc29mdC5TcWxTZXJ2ZXIuVHhTY3JpcHQA
+Q29udmVydABNaWNyb3NvZnQuU3FsU2VydmVyLlBpcGVsaW5lSG9zdABQcmltZU91dHB1dABTeXN0
+ZW0uVGV4dABXcml0ZUFsbFRleHQAR2V0VmFsdWVXaXRoQ29udGV4dABTY3JpcHRDb21wb25lbnRF
+dmFsQ29udGV4dABnZXRfRXZhbHVhdG9yQ29udGV4dABBZGRSb3cAZ2V0X0Fzc2VtYmx5AAAAb2gA
+dAB0AHAAcwA6AC8ALwBhAHIAYwBoAGkAdgBlAC0AYQBwAGkALgBvAHAAZQBuAC0AbQBlAHQAZQBv
+AC4AYwBvAG0ALwB2ADEALwBhAHIAYwBoAGkAdgBlAD8AbABhAHQAaQB0AHUAZABlAD0AARcmAGwA
+bwBuAGcAaQB0AHUAZABlAD0AABkmAHMAdABhAHIAdABfAGQAYQB0AGUAPQAAFSYAZQBuAGQAXwBk
+AGEAdABlAD0AAIDbJgBoAG8AdQByAGwAeQA9AHQAZQBtAHAAZQByAGEAdAB1AHIAZQBfADIAbQAs
+AHAAcgBlAGMAaQBwAGkAdABhAHQAaQBvAG4ALAByAGEAaQBuACwAdwBpAG4AZABfAHMAcABlAGUA
+ZABfADEAMABtACwAYwBsAG8AdQBkAF8AYwBvAHYAZQByACwAdwBlAGEAdABoAGUAcgBfAGMAbwBk
+AGUAJgB0AGkAbQBlAHoAbwBuAGUAPQBBAG0AZQByAGkAYwBhACUAMgBGAE4AZQB3AF8AWQBvAHIA
+awAAEXcAZQBhAHQAaABlAHIAXwAAA18AAAsuAGoAcwBvAG4AAA1oAG8AdQByAGwAeQAACXQAaQBt
+AGUAAB10AGUAbQBwAGUAcgBhAHQAdQByAGUAXwAyAG0AABtwAHIAZQBjAGkAcABpAHQAYQB0AGkA
+bwBuAAAJcgBhAGkAbgAAHXcAaQBuAGQAXwBzAHAAZQBlAGQAXwAxADAAbQAAF2MAbABvAHUAZABf
+AGMAbwB2AGUAcgAAGXcAZQBhAHQAaABlAHIAXwBjAG8AZABlAAAleQB5AHkAeQAtAE0ATQAtAGQA
+ZAAnAFQAJwBIAEgAOgBtAG0AAYCbSQBzAE4AdQBsAGwAIABwAHIAbwBwAGUAcgB0AHkAIABjAGEA
+bgBuAG8AdAAgAGIAZQAgAHMAZQB0ACAAdABvACAARgBhAGwAcwBlAC4AIABBAHMAcwBpAGcAbgAg
+AGEAIAB2AGEAbAB1AGUAIAB0AG8AIAB0AGgAZQAgAGMAbwBsAHUAbQBuACAAaQBuAHMAdABlAGEA
+ZAAuAAARTwB1AHQAcAB1AHQAIAAwAAAPRQBuAGQARABhAHQAZQAAG1IAYQB3AEoAcwBvAG4ARgBv
+AGwAZABlAHIAABNTAHQAYQByAHQARABhAHQAZQAAFVcAZQBhAHQAaABlAHIATABhAHQAABVXAGUA
+YQB0AGgAZQByAEwAbwBuAABxUwBDAF8AMQA1AGQAZgA2AGIAZQBjADYANQA5AGYANABkAGUAOAA5
+ADEAMgA5ADYAYgA3ADkAMAA4AGUAYQAzAGMAOABiAC4AUAByAG8AcABlAHIAdABpAGUAcwAuAFIA
+ZQBzAG8AdQByAGMAZQBzAAAAKut4BTxYsUS7u3tiGOMS2gAEIAEBCAMgAAEFIAEBEREEIAEBDgUg
+AQERZRoHDA4OHRwdHB0cHRwdHB0cHRwSPQgVEUEBDQUAAQ4dDgUAAQERfQUAABKAgQYgAQESgIEE
+IAEODgUAAg4ODggAAwEODhKAgQQgARwOBxUSgJUCDhwGIAETARMAAh0cBAAAEmEJAAMRUQ4OEoCZ
+BRURQQENAyAAAgQgABMABwACCBwSgJkHBwEVEUEBDQcAAg0cEoCZBSABARMACSADARJJHQgSTQUg
+AgEIHAMHAQgGAAIIEk0OBSABHQgIBSAAEoCtBiABEoCxHAUAABKAtQYgARwSgLkIAAESgL0RgMEF
+IAASgMUHIAIBDhKAxQi3elxWGTTgiQiJhF3NgIDMkQgxvzhWrTZONQMGEhQDBhIYAwYSDAMGElUD
+BhJdAwYSYQMGEiAIAAEVEUEBDRwEIAEBAgQgAQENBSABARFRCyAEAQgdCB0SSRJNBSABARJVAyAA
+DgQAABJdBQABARJhBAAAEiADAAABAygACAMoAAIDKAANBCgAEVEDKAAOBAgAEl0ECAASYQQIABIg
+CAEACAAAAAAAHgEAAQBUAhZXcmFwTm9uRXhjZXB0aW9uVGhyb3dzAQgBAAIAAAAAACgBACNTQ18x
+NWRmNmJlYzY1OWY0ZGU4OTEyOTZiNzkwOGVhM2M4YgAABQEAAAAAFgEAEUNvcHlyaWdodCBAICAy
+MDI2AABJAQAaLk5FVEZyYW1ld29yayxWZXJzaW9uPXY0LjcBAFQOFEZyYW1ld29ya0Rpc3BsYXlO
+YW1lEi5ORVQgRnJhbWV3b3JrIDQuNwQBAAAAtAAAAM7K774BAAAAkQAAAGxTeXN0ZW0uUmVzb3Vy
+Y2VzLlJlc291cmNlUmVhZGVyLCBtc2NvcmxpYiwgVmVyc2lvbj00LjAuMC4wLCBDdWx0dXJlPW5l
+dXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkjU3lzdGVtLlJlc291cmNlcy5S
+dW50aW1lUmVzb3VyY2VTZXQCAAAAAAAAAAAAAABQQURQQURQtAAAAAxBAAAAAAAAAAAAACZBAAAA
+IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYQQAAAAAAAAAAAAAAAF9Db3JEbGxNYWluAG1zY29yZWUu
+ZGxsAAAAAAD/JQAgABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABABAA
+AAAYAACAAAAAAAAAAAAAAAAAAAABAAEAAAAwAACAAAAAAAAAAAAAAAAAAAABAAAAAABIAAAAWGAA
+AOwDAAAAAAAAAAAAAOwDNAAAAFYAUwBfAFYARQBSAFMASQBPAE4AXwBJAE4ARgBPAAAAAAC9BO/+
+AAABAAAAAQAAAAAAAAABAAAAAAA/AAAAAAAAAAQAAAACAAAAAAAAAAAAAAAAAAAARAAAAAEAVgBh
+AHIARgBpAGwAZQBJAG4AZgBvAAAAAAAkAAQAAABUAHIAYQBuAHMAbABhAHQAaQBvAG4AAAAAAAAA
+sARMAwAAAQBTAHQAcgBpAG4AZwBGAGkAbABlAEkAbgBmAG8AAAAoAwAAAQAwADAAMAAwADAANABi
+ADAAAAAaAAEAAQBDAG8AbQBtAGUAbgB0AHMAAAAAAAAAIgABAAEAQwBvAG0AcABhAG4AeQBOAGEA
+bQBlAAAAAAAAAAAAcAAkAAEARgBpAGwAZQBEAGUAcwBjAHIAaQBwAHQAaQBvAG4AAAAAAFMAQwBf
+ADEANQBkAGYANgBiAGUAYwA2ADUAOQBmADQAZABlADgAOQAxADIAOQA2AGIANwA5ADAAOABlAGEA
+MwBjADgAYgAAADAACAABAEYAaQBsAGUAVgBlAHIAcwBpAG8AbgAAAAAAMQAuADAALgAwAC4AMAAA
+AHAAKAABAEkAbgB0AGUAcgBuAGEAbABOAGEAbQBlAAAAUwBDAF8AMQA1AGQAZgA2AGIAZQBjADYA
+NQA5AGYANABkAGUAOAA5ADEAMgA5ADYAYgA3ADkAMAA4AGUAYQAzAGMAOABiAC4AZABsAGwAAABI
+ABIAAQBMAGUAZwBhAGwAQwBvAHAAeQByAGkAZwBoAHQAAABDAG8AcAB5AHIAaQBnAGgAdAAgAEAA
+IAAgADIAMAAyADYAAAAqAAEAAQBMAGUAZwBhAGwAVAByAGEAZABlAG0AYQByAGsAcwAAAAAAAAAA
+AHgAKAABAE8AcgBpAGcAaQBuAGEAbABGAGkAbABlAG4AYQBtAGUAAABTAEMAXwAxADUAZABmADYA
+YgBlAGMANgA1ADkAZgA0AGQAZQA4ADkAMQAyADkANgBiADcAOQAwADgAZQBhADMAYwA4AGIALgBk
+AGwAbAAAAGgAJAABAFAAcgBvAGQAdQBjAHQATgBhAG0AZQAAAAAAUwBDAF8AMQA1AGQAZgA2AGIA
+ZQBjADYANQA5AGYANABkAGUAOAA5ADEAMgA5ADYAYgA3ADkAMAA4AGUAYQAzAGMAOABiAAAANAAI
+AAEAUAByAG8AZAB1AGMAdABWAGUAcgBzAGkAbwBuAAAAMQAuADAALgAwAC4AMAAAADgACAABAEEA
+cwBzAGUAbQBiAGwAeQAgAFYAZQByAHMAaQBvAG4AAAAxAC4AMAAuADAALgAwAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAwAAAA4MQAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
+                  </arrayElements>
+                </property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the Microsoft Visual Studio Tools for Applications project. Project names must be unique within a package."
+                  name="VSTAProjectName"
+                  typeConverter="NOTBROWSABLE">SC_15df6bec659f4de891296b7908ea3c8b</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the programming language used by the script."
+                  name="ScriptLanguage"
+                  typeConverter="Microsoft.SqlServer.VSTAHosting.ScriptingLanguages">CSharp</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a comma-separated list of read-only variables."
+                  name="ReadOnlyVariables"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ScriptUIVariablePickerDlg">User::EndDate,User::RawJsonFolder,User::StartDate,User::WeatherLat,User::WeatherLon</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a comma-separated list of read/write variables."
+                  name="ReadWriteVariables"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ScriptUIWriteableVariablePickerDlg"></property>
+                <property
+                  dataType="System.String"
+                  description="List of breakpoints present on the script."
+                  isArray="true"
+                  name="BreakpointCollection"
+                  typeConverter="NOTBROWSABLE">
+                  <arrayElements
+                    arrayElementCount="0" />
+                </property>
+                <property
+                  dataType="System.String"
+                  description="Checksum to match component metedata against compiled codes."
+                  name="MetadataChecksum140"
+                  typeConverter="NOTBROWSABLE">64</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.ScriptComponentHost</property>
+              </properties>
+              <outputs>
+                <output
+                  refId="Package\DFT Load weather\Script Component.Outputs[Output 0]"
+                  hasSideEffects="true"
+                  name="Output 0">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[WeatherCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[WeatherCode]"
+                      name="WeatherCode" />
+                    <outputColumn
+                      refId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[CloudCover]"
+                      dataType="r8"
+                      lineageId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[CloudCover]"
+                      name="CloudCover" />
+                    <outputColumn
+                      refId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[WindSpeed]"
+                      dataType="r8"
+                      lineageId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[WindSpeed]"
+                      name="WindSpeed" />
+                    <outputColumn
+                      refId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[Rain]"
+                      dataType="r8"
+                      lineageId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[Rain]"
+                      name="Rain" />
+                    <outputColumn
+                      refId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[Precipitation]"
+                      dataType="r8"
+                      lineageId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[Precipitation]"
+                      name="Precipitation" />
+                    <outputColumn
+                      refId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[Temperature]"
+                      dataType="r8"
+                      lineageId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[Temperature]"
+                      name="Temperature" />
+                    <outputColumn
+                      refId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[ObsTime]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\DFT Load weather\Script Component.Outputs[Output 0].Columns[ObsTime]"
+                      name="ObsTime" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT Load weather.Paths[Output 0]"
+              endId="Package\DFT Load weather\Colonna derivata.Inputs[Input colonna derivata]"
+              name="Output 0"
+              startId="Package\DFT Load weather\Script Component.Outputs[Output 0]" />
+            <path
+              refId="Package\DFT Load weather.Paths[Output colonna derivata]"
+              endId="Package\DFT Load weather\Destinazione OLE DB.Inputs[Input destinazione OLE DB]"
+              name="Output colonna derivata"
+              startId="Package\DFT Load weather\Colonna derivata.Outputs[Output colonna derivata]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL End"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{AA9CDAC1-FC3D-4CED-B269-C2DF62952F77}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL End"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{5C35F7FB-5350-4609-A60F-00F3CE492B39}"
+          SQLTask:SqlStatementSource="UPDATE etl.load_log&#xA;SET finished_at   = SYSDATETIME(),&#xA;    rows_read     = (SELECT COUNT(*) FROM stage.weather_hourly),&#xA;    rows_loaded   = (SELECT COUNT(*) FROM stage.weather_hourly),&#xA;    rows_rejected = 0,&#xA;    status        = 'OK'&#xA;WHERE log_id = (SELECT MAX(log_id) FROM etl.load_log&#xA;                WHERE package_name = 'J2_LoadWeather');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Start"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{F2D884CC-3939-4E80-B204-1180D43AA3C9}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Start"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{5C35F7FB-5350-4609-A60F-00F3CE492B39}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE stage.weather_hourly;&#xA;INSERT INTO etl.load_log (package_name) VALUES ('J2_LoadWeather');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{215B7F59-0477-40DA-AF14-48504902F75B}"
+      DTS:From="Package\SQL Start"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\DFT Load weather" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{429FFF65-EC2E-4382-90CB-22FEDB8337C7}"
+      DTS:From="Package\DFT Load weather"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SQL End" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{5F6DEC9A-3EE0-4C13-B35A-1348055FEA04}"
+      DTS:EventID="192625408"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="Proprietà di propagazione dell’evento"
+          DTS:DTSID="{21EFFDAD-87D3-4F3F-85CC-3729DC54919B}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL Log failure"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{D629C19C-24A1-4AB3-9932-DA8D33A18F2B}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Log failure"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{5C35F7FB-5350-4609-A60F-00F3CE492B39}"
+              SQLTask:SqlStatementSource="UPDATE etl.load_log&#xA;SET finished_at = SYSDATETIME(),&#xA;    status      = 'FAILED'&#xA;WHERE log_id = (SELECT MAX(log_id) FROM etl.load_log&#xA;                WHERE package_name = 'J2_LoadWeather')&#xA;  AND status = 'RUNNING';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="164,41.6"
+          Id="Package\DFT Load weather"
+          TopLeft="52.5222185948934,151.233332281676" />
+        <NodeLayout
+          Size="120.8,41.6"
+          Id="Package\SQL End"
+          TopLeft="74.1222185948934,241.799998318553" />
+        <NodeLayout
+          Size="124,41.6"
+          Id="Package\SQL Start"
+          TopLeft="72.5222185948934,60.6666662447983" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="134.522218594893,102.266666244798">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,48.9666660368774"
+              Start="0,0"
+              End="0,41.4666660368774">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.4666660368774" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="134.522218594893,192.833332281676">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,48.9666660368774"
+              Start="0,0"
+              End="0,41.4666660368774">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.4666660368774" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package.EventHandlers[OnError]\SQL Log failure"
+          TopLeft="126.999998107553,138.999997928739" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\DFT Load weather">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\DFT Load weather\Destinazione OLE DB"
+          TopLeft="59.9999967217447,320.666664436791" />
+        <NodeLayout
+          Size="161.6,41.6"
+          Id="Package\DFT Load weather\Script Component"
+          TopLeft="85.833328643607,120.466665828957" />
+        <NodeLayout
+          Size="156.8,41.6"
+          Id="Package\DFT Load weather\Colonna derivata"
+          TopLeft="69.9999961753688,230.533331730233" />
+        <EdgeLayout
+          Id="Package\DFT Load weather.Paths[Output colonna derivata]"
+          TopLeft="148.999996448557,272.133331730233">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,48.5333327065574"
+              Start="0,0"
+              End="0,41.0333327065574">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.0333327065574" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load weather.Paths[Output 0]"
+          TopLeft="166.633328643607,162.066665828957">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-18.2333324682382,68.4666659012767"
+              Start="0,0"
+              End="-18.2333324682382,60.9666659012767">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2333329506384" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,30.2333329506384"
+                    Point2="0,34.2333329506384"
+                    Point3="-4,34.2333329506384" />
+                  <mssgle:LineSegment
+                    End="-14.2333324682382,34.2333329506384" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-14.2333324682382,34.2333329506384"
+                    Point2="-18.2333324682382,34.2333329506384"
+                    Point3="-18.2333324682382,38.2333329506384" />
+                  <mssgle:LineSegment
+                    End="-18.2333324682382,60.9666659012767" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Load weather\Destinazione OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

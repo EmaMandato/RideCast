@@ -1,0 +1,9 @@
+﻿data/
+*.pbix
+*.joblib
+*.log
+__pycache__/
+.vs/
+bin/
+obj/
+*.user

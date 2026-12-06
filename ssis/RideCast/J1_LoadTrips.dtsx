@@ -1,0 +1,1242 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/25/2026 12:59:12 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MANDI"
+  DTS:CreatorName="MANDI\manum"
+  DTS:DTSID="{3D4EF58E-2F8C-41E6-9892-B1268A76AC6F}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1040"
+  DTS:ObjectName="J1_LoadTrips"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="12"
+  DTS:VersionGUID="{E2E5D1AE-F5E8-4672-A59D-6D2FC2C6372E}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[FF_Trips]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{865B8468-84AB-4FC8-B21E-4C3F2AAA2DEF}"
+      DTS:ObjectName="FF_Trips">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::FilePath]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\RideCast\data\trips\202607-citibike-tripdata_1.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="40"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ride_id"
+              DTS:DTSID="{CD388AC8-B19C-4C10-84EE-94656B2B9DC2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="40"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="rideable_type"
+              DTS:DTSID="{E0DED76C-4180-4DFC-9E78-875579CCC7F5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="40"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="started_at"
+              DTS:DTSID="{8E02B950-86EF-4885-B8D9-009050D21C60}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="40"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ended_at"
+              DTS:DTSID="{867C22E3-D508-46A3-8563-BAB8EC24DB46}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="start_station_name"
+              DTS:DTSID="{5D0D9CB5-349B-4899-9B73-525EDAD52B61}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="40"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="start_station_id"
+              DTS:DTSID="{BDFECF8B-F390-470D-B6C4-BA1F7FDEA47A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="end_station_name"
+              DTS:DTSID="{213D2D01-77D3-4ADA-BBC8-99C16560061F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="40"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="end_station_id"
+              DTS:DTSID="{2A73560E-C027-43CE-A16D-55592CD6D0D1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="40"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="start_lat"
+              DTS:DTSID="{0D01C3FE-BDA3-4179-873F-D7BD81525BB4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="40"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="start_lng"
+              DTS:DTSID="{E3C1C459-308F-44E0-9E52-1C48727BB7E2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="40"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="end_lat"
+              DTS:DTSID="{03B61C6E-0965-4A99-AE59-881647AE7ECA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="40"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="end_lng"
+              DTS:DTSID="{812E489B-B213-4F95-8838-0EB807CB48B0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="40"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="member_casual"
+              DTS:DTSID="{366E7E00-4079-420A-AC35-667C1D1705B1}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{246778EF-10A9-4537-8C4C-69A531A7929D}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FilePath">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\RideCast\data\trips\202607-citibike-tripdata_1.csv</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\FELC Trip files"
+      DTS:CreationName="STOCK:FOREACHLOOP"
+      DTS:Description="Foreach Loop Container"
+      DTS:DTSID="{AC60ED13-0425-4410-9878-04CB7E86E16F}"
+      DTS:ExecutableType="STOCK:FOREACHLOOP"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="FELC Trip files">
+      <DTS:ForEachEnumerator
+        DTS:CreationName="Microsoft.ForEachFileEnumerator"
+        DTS:DTSID="{6790482C-23BF-4CCF-86C2-12CFD7758975}"
+        DTS:ObjectName="{6790482C-23BF-4CCF-86C2-12CFD7758975}">
+        <DTS:ObjectData>
+          <ForEachFileEnumeratorProperties>
+            <FEFEProperty
+              Folder="C:\RideCast\data\trips" />
+            <FEFEProperty
+              FileSpec="*.csv" />
+            <FEFEProperty
+              FileNameRetrievalType="0" />
+            <FEFEProperty
+              Recurse="0" />
+          </ForEachFileEnumeratorProperties>
+        </DTS:ObjectData>
+      </DTS:ForEachEnumerator>
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\FELC Trip files\DFT Load raw trips"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Attività Flusso di dati"
+          DTS:DTSID="{36740E46-1D8F-490A-B98D-F91866EE47C2}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT Load raw trips"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="Destinazione OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;4"
+                  description="Destinazione OLE DB"
+                  name="Destinazione OLE DB"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="Numero di secondi prima del timeout di un comando. Il valore 0 indica nessun timeout."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifica il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                      name="OpenRowset">[raw].[trips]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifica la variabile contenente il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="Comando SQL da eseguire."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifica la tabella codici della colonna da utilizzare quando l'origine dati non rende disponibili informazioni sulla tabella codici."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forza l'utilizzo del valore della proprietà DefaultCodePage per la descrizione di dati di tipo carattere."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifica la modalità utilizzata per accedere al database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indica se i valori specificati per le colonne Identity verranno copiati nella destinazione. Se false, i valori delle colonne Identity verranno generati automaticamente nella destinazione. Applicabile solo se è abilitato il caricamento rapido."
+                      name="FastLoadKeepIdentity">true</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indica se per le colonne con valori Null, tali valori verranno inseriti nella destinazione. Se false, per le colonne con valori Null verranno inseriti i valori predefiniti corrispondenti nella destinazione. Applicabile solo se è attivato il caricamento rapido."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifica le opzioni da utilizzare con il caricamento rapido. Applicabile solo se è attivato il caricamento rapido."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifica se vengono eseguiti commit durante l'inserimento dei dati. Il valore 0 indica che verrà eseguito un solo commit al termine dell'inserimento dei dati. Applicabile solo se è attivato il caricamento rapido."
+                      name="FastLoadMaxInsertCommitSize">100000</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Connections[OleDbConnection]"
+                      connectionManagerID="{5C35F7FB-5350-4609-A60F-00F3CE492B39}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[localhost.RideCast]"
+                      description="Connessione di run-time OLE DB utilizzata per accedere al database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB]"
+                      errorOrTruncationOperation="Inserimento"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="Input destinazione OLE DB">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[ride_id]"
+                          cachedDataType="wstr"
+                          cachedLength="40"
+                          cachedName="ride_id"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[ride_id]"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[ride_id]" />
+                        <inputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[rideable_type]"
+                          cachedDataType="wstr"
+                          cachedLength="40"
+                          cachedName="rideable_type"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[rideable_type]"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[rideable_type]" />
+                        <inputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[started_at]"
+                          cachedDataType="wstr"
+                          cachedLength="40"
+                          cachedName="started_at"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[started_at]"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[started_at]" />
+                        <inputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[ended_at]"
+                          cachedDataType="wstr"
+                          cachedLength="40"
+                          cachedName="ended_at"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[ended_at]"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[ended_at]" />
+                        <inputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[start_station_name]"
+                          cachedDataType="wstr"
+                          cachedLength="200"
+                          cachedName="start_station_name"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[start_station_name]"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[start_station_name]" />
+                        <inputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[start_station_id]"
+                          cachedDataType="wstr"
+                          cachedLength="40"
+                          cachedName="start_station_id"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[start_station_id]"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[start_station_id]" />
+                        <inputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[end_station_name]"
+                          cachedDataType="wstr"
+                          cachedLength="200"
+                          cachedName="end_station_name"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[end_station_name]"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[end_station_name]" />
+                        <inputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[end_station_id]"
+                          cachedDataType="wstr"
+                          cachedLength="40"
+                          cachedName="end_station_id"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[end_station_id]"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[end_station_id]" />
+                        <inputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[start_lat]"
+                          cachedDataType="wstr"
+                          cachedLength="40"
+                          cachedName="start_lat"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[start_lat]"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[start_lat]" />
+                        <inputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[start_lng]"
+                          cachedDataType="wstr"
+                          cachedLength="40"
+                          cachedName="start_lng"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[start_lng]"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[start_lng]" />
+                        <inputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[end_lat]"
+                          cachedDataType="wstr"
+                          cachedLength="40"
+                          cachedName="end_lat"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[end_lat]"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[end_lat]" />
+                        <inputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[end_lng]"
+                          cachedDataType="wstr"
+                          cachedLength="40"
+                          cachedName="end_lng"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[end_lng]"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[end_lng]" />
+                        <inputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[member_casual]"
+                          cachedDataType="wstr"
+                          cachedLength="40"
+                          cachedName="member_casual"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[member_casual]"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[member_casual]" />
+                        <inputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[source_file]"
+                          cachedDataType="wstr"
+                          cachedLength="260"
+                          cachedName="source_file"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[source_file]"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[source_file]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[ride_id]"
+                          dataType="wstr"
+                          length="40"
+                          name="ride_id" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[rideable_type]"
+                          dataType="wstr"
+                          length="40"
+                          name="rideable_type" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[started_at]"
+                          dataType="wstr"
+                          length="40"
+                          name="started_at" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[ended_at]"
+                          dataType="wstr"
+                          length="40"
+                          name="ended_at" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[start_station_name]"
+                          dataType="wstr"
+                          length="200"
+                          name="start_station_name" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[start_station_id]"
+                          dataType="wstr"
+                          length="40"
+                          name="start_station_id" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[end_station_name]"
+                          dataType="wstr"
+                          length="200"
+                          name="end_station_name" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[end_station_id]"
+                          dataType="wstr"
+                          length="40"
+                          name="end_station_id" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[start_lat]"
+                          dataType="wstr"
+                          length="40"
+                          name="start_lat" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[start_lng]"
+                          dataType="wstr"
+                          length="40"
+                          name="start_lng" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[end_lat]"
+                          dataType="wstr"
+                          length="40"
+                          name="end_lat" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[end_lng]"
+                          dataType="wstr"
+                          length="40"
+                          name="end_lng" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[member_casual]"
+                          dataType="wstr"
+                          length="20"
+                          name="member_casual" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[source_file]"
+                          dataType="wstr"
+                          length="260"
+                          name="source_file" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[loaded_at]"
+                          dataType="dbTimeStamp2"
+                          name="loaded_at" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Output errori destinazione OLE DB"
+                      synchronousInputId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat"
+                  componentClassID="Microsoft.FlatFileSource"
+                  contactInfo="Origine file flat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+                  description="Origine file flat"
+                  localeId="1033"
+                  name="Origine file flat"
+                  usesDispositions="true"
+                  version="1">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      description="Specifica se le colonne di lunghezza zero vengono considerate Null."
+                      name="RetainNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifica il nome di una colonna di output contenente il nome del file. Se non si specifica un nome, non verrà generata alcuna colonna di output con il nome di file."
+                      name="FileNameColumnName">source_file</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Connections[FlatFileConnection]"
+                      connectionManagerID="Package.ConnectionManagers[FF_Trips]"
+                      connectionManagerRefId="Package.ConnectionManagers[FF_Trips]"
+                      name="FlatFileConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat]"
+                      name="Output origine file flat">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[ride_id]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversione"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ride_id]"
+                          length="40"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[ride_id]"
+                          name="ride_id"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se i dati sono in formato binario."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[rideable_type]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversione"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[rideable_type]"
+                          length="40"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[rideable_type]"
+                          name="rideable_type"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se i dati sono in formato binario."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[started_at]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversione"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[started_at]"
+                          length="40"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[started_at]"
+                          name="started_at"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se i dati sono in formato binario."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[ended_at]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversione"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ended_at]"
+                          length="40"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[ended_at]"
+                          name="ended_at"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se i dati sono in formato binario."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[start_station_name]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversione"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[start_station_name]"
+                          length="200"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[start_station_name]"
+                          name="start_station_name"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se i dati sono in formato binario."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[start_station_id]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversione"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[start_station_id]"
+                          length="40"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[start_station_id]"
+                          name="start_station_id"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se i dati sono in formato binario."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[end_station_name]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversione"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[end_station_name]"
+                          length="200"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[end_station_name]"
+                          name="end_station_name"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se i dati sono in formato binario."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[end_station_id]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversione"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[end_station_id]"
+                          length="40"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[end_station_id]"
+                          name="end_station_id"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se i dati sono in formato binario."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[start_lat]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversione"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[start_lat]"
+                          length="40"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[start_lat]"
+                          name="start_lat"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se i dati sono in formato binario."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[start_lng]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversione"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[start_lng]"
+                          length="40"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[start_lng]"
+                          name="start_lng"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se i dati sono in formato binario."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[end_lat]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversione"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[end_lat]"
+                          length="40"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[end_lat]"
+                          name="end_lat"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se i dati sono in formato binario."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[end_lng]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversione"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[end_lng]"
+                          length="40"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[end_lng]"
+                          name="end_lng"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se i dati sono in formato binario."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[member_casual]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversione"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[member_casual]"
+                          length="40"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[member_casual]"
+                          name="member_casual"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se i dati sono in formato binario."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[source_file]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversione"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[source_file]"
+                          length="260"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].Columns[source_file]"
+                          name="source_file"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica se i dati sono in formato binario."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ride_id]"
+                          dataType="wstr"
+                          length="40"
+                          name="ride_id" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[rideable_type]"
+                          dataType="wstr"
+                          length="40"
+                          name="rideable_type" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[started_at]"
+                          dataType="wstr"
+                          length="40"
+                          name="started_at" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ended_at]"
+                          dataType="wstr"
+                          length="40"
+                          name="ended_at" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[start_station_name]"
+                          dataType="wstr"
+                          length="200"
+                          name="start_station_name" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[start_station_id]"
+                          dataType="wstr"
+                          length="40"
+                          name="start_station_id" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[end_station_name]"
+                          dataType="wstr"
+                          length="200"
+                          name="end_station_name" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[end_station_id]"
+                          dataType="wstr"
+                          length="40"
+                          name="end_station_id" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[start_lat]"
+                          dataType="wstr"
+                          length="40"
+                          name="start_lat" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[start_lng]"
+                          dataType="wstr"
+                          length="40"
+                          name="start_lng" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[end_lat]"
+                          dataType="wstr"
+                          length="40"
+                          name="end_lat" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[end_lng]"
+                          dataType="wstr"
+                          length="40"
+                          name="end_lng" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[member_casual]"
+                          dataType="wstr"
+                          length="40"
+                          name="member_casual" />
+                        <externalMetadataColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat].ExternalColumns[source_file]"
+                          dataType="wstr"
+                          length="260"
+                          name="source_file" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output errori origine file flat]"
+                      isErrorOut="true"
+                      name="Output errori origine file flat">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output errori origine file flat].Columns[Colonna di output degli errori per l'origine file flat]"
+                          codePage="1252"
+                          dataType="text"
+                          description="Colonna di output degli errori per l'origine file flat"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output errori origine file flat].Columns[Colonna di output degli errori per l'origine file flat]"
+                          name="Colonna di output degli errori per l'origine file flat" />
+                        <outputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output errori origine file flat].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output errori origine file flat].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output errori origine file flat].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output errori origine file flat].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                        <outputColumn
+                          refId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output errori origine file flat].Columns[source_file]"
+                          dataType="wstr"
+                          length="260"
+                          lineageId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output errori origine file flat].Columns[source_file]"
+                          name="source_file" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\FELC Trip files\DFT Load raw trips.Paths[Output origine file flat]"
+                  endId="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB.Inputs[Input destinazione OLE DB]"
+                  name="Output origine file flat"
+                  startId="Package\FELC Trip files\DFT Load raw trips\Origine file flat.Outputs[Output origine file flat]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:ForEachVariableMappings>
+        <DTS:ForEachVariableMapping
+          DTS:CreationName=""
+          DTS:DTSID="{E5551ED2-7D33-435D-BCBB-9A70CB534AE3}"
+          DTS:ObjectName="{E5551ED2-7D33-435D-BCBB-9A70CB534AE3}"
+          DTS:ValueIndex="0"
+          DTS:VariableName="User::FilePath" />
+      </DTS:ForEachVariableMappings>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Clean to stage"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{2074144B-A264-4E7E-9D8E-445A2B63945F}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Clean to stage"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{5C35F7FB-5350-4609-A60F-00F3CE492B39}"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;&#xA;TRUNCATE TABLE stage.trips;&#xA;TRUNCATE TABLE stage.trips_rejected;&#xA;&#xA;DECLARE @file NVARCHAR(260);&#xA;DECLARE files CURSOR LOCAL FAST_FORWARD FOR&#xA;    SELECT DISTINCT source_file FROM raw.trips ORDER BY source_file;&#xA;&#xA;OPEN files;&#xA;FETCH NEXT FROM files INTO @file;&#xA;&#xA;WHILE @@FETCH_STATUS = 0&#xA;BEGIN&#xA;    -- check one file once, keep the result in a temp table&#xA;    DROP TABLE IF EXISTS #chk;&#xA;    SELECT * INTO #chk FROM stage.fn_trips_check(@file);&#xA;&#xA;    -- duplicates across files: ride_id already loaded from an earlier file&#xA;    UPDATE c&#xA;    SET reject_reason = 'duplicate ride_id'&#xA;    FROM #chk AS c&#xA;    WHERE c.reject_reason IS NULL&#xA;      AND EXISTS (SELECT 1 FROM stage.trips AS s&#xA;                  WHERE s.ride_id = CAST(c.ride_id AS VARCHAR(40)));&#xA;&#xA;    -- valid rows -&gt; stage, with derived columns&#xA;    INSERT INTO stage.trips (&#xA;        ride_id, rideable_type, started_at, ended_at, start_hour,&#xA;        start_station_id, start_station_name, end_station_id, end_station_name,&#xA;        start_lat, start_lng, end_lat, end_lng, member_casual,&#xA;        duration_min, distance_km, is_round_trip, source_file)&#xA;    SELECT&#xA;        ride_id, rideable_type, started_dt, ended_dt, DATETRUNC(HOUR, started_dt),&#xA;        start_station_id, start_station_name, end_station_id, end_station_name,&#xA;        s_lat, s_lng, e_lat, e_lng, member_casual,&#xA;        duration_min,&#xA;        6371 * 2 * ASIN(SQRT(                                   -- haversine, km&#xA;            POWER(SIN(RADIANS(e_lat - s_lat) / 2), 2)&#xA;          + COS(RADIANS(s_lat)) * COS(RADIANS(e_lat))&#xA;          * POWER(SIN(RADIANS(e_lng - s_lng) / 2), 2))),&#xA;        CASE WHEN start_station_id = end_station_id THEN 1 ELSE 0 END,&#xA;        source_file&#xA;    FROM #chk&#xA;    WHERE reject_reason IS NULL;&#xA;&#xA;    -- invalid rows -&gt; rejected table, with the reason&#xA;    INSERT INTO stage.trips_rejected (&#xA;        ride_id, rideable_type, started_at, ended_at, start_station_name, start_station_id,&#xA;        end_station_name, end_station_id, start_lat, start_lng, end_lat, end_lng,&#xA;        member_casual, source_file, reject_reason)&#xA;    SELECT&#xA;        ride_id, rideable_type, started_at, ended_at, start_station_name, start_station_id,&#xA;        end_station_name, end_station_id, start_lat, start_lng, end_lat, end_lng,&#xA;        member_casual, source_file, reject_reason&#xA;    FROM #chk&#xA;    WHERE reject_reason IS NOT NULL;&#xA;&#xA;    CHECKPOINT;  -- SIMPLE recovery: log space is reused between files&#xA;    FETCH NEXT FROM files INTO @file;&#xA;END&#xA;&#xA;CLOSE files;&#xA;DEALLOCATE files;&#xA;DROP TABLE IF EXISTS #chk;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL End"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{607B7FAD-852D-4E63-975B-14EFE68807D7}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL End"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{5C35F7FB-5350-4609-A60F-00F3CE492B39}"
+          SQLTask:SqlStatementSource="UPDATE etl.load_log&#xA;SET finished_at   = SYSDATETIME(),&#xA;    rows_read     = (SELECT COUNT(*) FROM raw.trips),&#xA;    rows_loaded   = (SELECT COUNT(*) FROM stage.trips),&#xA;    rows_rejected = (SELECT COUNT(*) FROM stage.trips_rejected),&#xA;    status        = 'OK'&#xA;WHERE log_id = (SELECT MAX(log_id) FROM etl.load_log&#xA;                WHERE package_name = 'J1_LoadTrips');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Start"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{B875565B-06E2-48B6-B77F-A2D37F80C27B}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Start"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{5C35F7FB-5350-4609-A60F-00F3CE492B39}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE raw.trips;&#xA;INSERT INTO etl.load_log (package_name) VALUES ('J1_LoadTrips');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{DFE6A703-2406-424D-989A-75A760FD0CDD}"
+      DTS:From="Package\SQL Start"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\FELC Trip files" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{FF1E70BA-30D9-4EE3-9EDC-4430B73A719B}"
+      DTS:From="Package\FELC Trip files"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SQL Clean to stage" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{CDAD78EC-7F31-4365-A12A-3BC097EE5E1B}"
+      DTS:From="Package\SQL Clean to stage"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\SQL End" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{81C7303B-7979-41C0-A015-F0021C71E826}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="Proprietà di propagazione dell’evento"
+          DTS:DTSID="{6FD9218F-FC69-428A-B514-AB40FA333ACE}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL Log failure"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{5EC05669-7DE6-4512-BD83-9387E264C367}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Log failure"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{5C35F7FB-5350-4609-A60F-00F3CE492B39}"
+              SQLTask:SqlStatementSource="UPDATE etl.load_log&#xA;SET finished_at = SYSDATETIME(),&#xA;    status      = 'FAILED'&#xA;WHERE log_id = (SELECT MAX(log_id) FROM etl.load_log&#xA;                WHERE package_name = 'J1_LoadTrips')&#xA;  AND status = 'RUNNING';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="166.4,41.6"
+          Id="Package\FELC Trip files\DFT Load raw trips"
+          TopLeft="3.29999658515067,7.39999795695158" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="204.8,104"
+          Size="204.8,147.2"
+          Id="Package\FELC Trip files"
+          TopLeft="36.9541634510169,152.855554694743" />
+        <NodeLayout
+          Size="168.8,41.6"
+          Id="Package\SQL Clean to stage"
+          TopLeft="54.9541634510169,363.211109723967" />
+        <NodeLayout
+          Size="120.8,41.6"
+          Id="Package\SQL End"
+          TopLeft="78.9541634510169,467.966664753192" />
+        <NodeLayout
+          Size="124,41.6"
+          Id="Package\SQL Start"
+          TopLeft="77.3541634510169,48.0999996655186" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="139.354163451017,89.6999996655186">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,63.1555550292244"
+              Start="0,0"
+              End="0,55.6555550292244">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,55.6555550292244" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="139.354163451017,300.055554694743">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,63.1555550292244"
+              Start="0,0"
+              End="0,55.6555550292244">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,55.6555550292244" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="139.354163451017,404.811109723967">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,63.1555550292244"
+              Start="0,0"
+              End="0,55.6555550292244">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,55.6555550292244" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package.EventHandlers[OnError]\SQL Log failure"
+          TopLeft="222.999996677041,114.999998286366" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\FELC Trip files\DFT Load raw trips">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="144.8,41.6"
+          Id="Package\FELC Trip files\DFT Load raw trips\Origine file flat"
+          TopLeft="58.9999991208315,36.9999994486571" />
+        <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB"
+          TopLeft="130.999998047948,167.999997496605" />
+        <EdgeLayout
+          Id="Package\FELC Trip files\DFT Load raw trips.Paths[Output origine file flat]"
+          TopLeft="131.399999120831,78.5999994486571">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="89.1999989271164,89.3999980479479"
+              Start="0,0"
+              End="89.1999989271164,81.8999980479479">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.6999990239739" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,40.6999990239739"
+                    Point2="0,44.6999990239739"
+                    Point3="4,44.6999990239739" />
+                  <mssgle:LineSegment
+                    End="85.1999989271164,44.6999990239739" />
+                  <mssgle:CubicBezierSegment
+                    Point1="85.1999989271164,44.6999990239739"
+                    Point2="89.1999989271164,44.6999990239739"
+                    Point3="89.1999989271164,48.6999990239739" />
+                  <mssgle:LineSegment
+                    End="89.1999989271164,81.8999980479479" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\FELC Trip files\DFT Load raw trips\Destinazione OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
